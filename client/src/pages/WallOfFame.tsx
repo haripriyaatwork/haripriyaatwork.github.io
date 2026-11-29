@@ -1,23 +1,28 @@
-const praise = [
+const praiseScreenshots = [
   {
-    quote: "Great job!! Truly incredible.",
-    tone: "rose",
+    id: "great-job",
+    src: "/wall-of-fame/great-job.jpg",
+    alt: "Anonymous WhatsApp praise: Great Job!! Truly Incredible.",
   },
   {
-    quote: "Your attention to every detail is something I really admire the most. Keep that zeal & enthusiasm always.",
-    tone: "plain",
+    id: "attention-to-detail",
+    src: "/wall-of-fame/attention-to-detail.jpg",
+    alt: "Anonymous WhatsApp praise: Your attention to every detail is something I really admire the most. Keep that zeal and enthusiasm always.",
   },
   {
-    quote: "All thanks to you.",
-    tone: "deep",
+    id: "all-thanks",
+    src: "/wall-of-fame/all-thanks.jpg",
+    alt: "Anonymous WhatsApp message: All thanks to you.",
   },
   {
-    quote: "Almost 10K views in just 24 hours, without any boosting! Cheers to your confidence and efforts. Superb work! Keep it up!",
-    tone: "plain",
+    id: "almost-10k",
+    src: "/wall-of-fame/almost-10k.jpg",
+    alt: "WhatsApp praise mentioning Haripriya Mishra and celebrating almost 10K views in 24 hours.",
   },
   {
-    quote: "Superb, Haripriya Mishra!",
-    tone: "rose",
+    id: "superb-haripriya",
+    src: "/wall-of-fame/superb-haripriya.jpg",
+    alt: "WhatsApp praise: Superb, Haripriya Mishra.",
   },
 ] as const;
 
@@ -26,17 +31,13 @@ export default function WallOfFame() {
     <div className="page wall-of-fame-page">
       <div className="container">
         <header className="page-intro wall-of-fame-intro">
-          <span className="eyebrow">KIND WORDS · SHARED ANONYMOUSLY</span>
           <h1>Wall of <em>Fame</em></h1>
-          <p>A few words from my work reviews. Every sender’s identity is kept private.</p>
         </header>
 
-        <section className="fame-board" aria-label="Anonymous work-review messages">
-          {praise.map((item, index) => (
-            <figure className={`fame-quote fame-quote--${item.tone}`} key={item.quote}>
-              <span className="fame-quote-mark" aria-hidden="true">“</span>
-              <blockquote>{item.quote}</blockquote>
-              <figcaption>ANONYMOUS · WORK REVIEW <span>{String(index + 1).padStart(2, "0")}</span></figcaption>
+        <section className="fame-board" aria-label="Praise shared in chat messages">
+          {praiseScreenshots.map((item) => (
+            <figure className={`fame-message fame-message--${item.id}`} key={item.id}>
+              <img src={item.src} alt={item.alt} loading="eager" />
             </figure>
           ))}
         </section>

@@ -420,3 +420,9 @@ Completed in this revision: removed the duplicate platform list, removed Reddit 
 - [ ] Confirm the exact official logo identities for Between Beats, KRA, and Zindagi before adding marks.
 - [x] Keep each supplied industry label hidden until someone touches/selects its wall item; support keyboard activation as an accessible equivalent.
 - [x] Treat this list as the initial set; more organizations may be added later.
+
+## Follow-up — screenshot-first Wall of Fame and circular logos
+- [x] Keep each available Industries logo inside a circle and remove its rectangular logo plate.
+- [x] Use authentic praise-message screenshots cropped from the supplied review PDF instead of retyped quote cards.
+- [x] Keep Wall of Fame to a black board, a centered title in the existing fonts, and dispersed screenshots only.
+- [x] Crop reviewer names, faces, and unrelated chat from screenshots while retaining the permitted Haripriya Mishra mentions.
