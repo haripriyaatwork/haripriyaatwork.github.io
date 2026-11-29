@@ -5,7 +5,9 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type 
 import Home from "./pages/Home";
 import WhoIAm from "./pages/WhoIAm";
 import Work from "./pages/Work";
+import WallOfFame from "./pages/WallOfFame";
 import Thinking from "./pages/Thinking";
+import Industries from "./pages/Industries";
 import Results from "./pages/Results";
 import Resume from "./pages/Resume";
 import Connect from "./pages/Connect";
@@ -19,6 +21,8 @@ export const navItems = [
   { href: "/who-i-am", label: "Who I am", group: "explore" },
   { href: "/work", label: "Work", group: "explore" },
   { href: "/thinking", label: "Thinking", group: "explore" },
+  { href: "/wall-of-fame", label: "Wall of Fame", group: "proof" },
+  { href: "/industries", label: "Industries", group: "proof" },
   { href: "/results", label: "Results", group: "proof" },
   { href: "/resume", label: "Resume", group: "proof" },
   { href: "/connect", label: "Let's Talk", group: "proof", cta: true },
@@ -191,5 +195,5 @@ export function SiteShell({ children }: { children: ReactNode }) {
   </div>;
 }
 
-function Router() { return <Switch><Route path="/" component={Home} /><Route path="/who-i-am" component={WhoIAm} /><Route path="/work" component={Work} /><Route path="/thinking" component={Thinking} /><Route path="/results" component={Results} /><Route path="/resume" component={Resume} /><Route path="/connect" component={Connect} /><Route path="/404" component={NotFound} /><Route component={NotFound} /></Switch>; }
+function Router() { return <Switch><Route path="/" component={Home} /><Route path="/who-i-am" component={WhoIAm} /><Route path="/work" component={Work} /><Route path="/thinking" component={Thinking} /><Route path="/wall-of-fame" component={WallOfFame} /><Route path="/industries" component={Industries} /><Route path="/results" component={Results} /><Route path="/resume" component={Resume} /><Route path="/connect" component={Connect} /><Route path="/404" component={NotFound} /><Route component={NotFound} /></Switch>; }
 export default function App() { return <ThemeProvider defaultTheme="dark"><TooltipProvider><Toaster /><SiteShell><Router /></SiteShell></TooltipProvider></ThemeProvider>; }

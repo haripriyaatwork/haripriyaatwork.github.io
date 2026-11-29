@@ -400,3 +400,23 @@ Completed in this revision: removed the duplicate platform list, removed Reddit 
 - [x] Remove Team Sirens and its college-assignment description from Work → Writing.
 - [x] Remove Team Sirens and its college-assignment description from Work → Academics.
 - [x] Validate that no Team Sirens references remain.
+
+## Current request — phone reader and new portfolio pages
+
+### Phone booklet reader
+- [x] “Make booklet navigation easier on phones, ensuring the contents list and page controls work comfortably by touch.”
+- [x] “there's no exit markers on phone”: make a visible, clearly labelled close/exit control available on phone layouts.
+- [x] “on phone the booklet is landscape rather than verticle”; make the phone reader experience vertical/portrait, with its contents and reading page stacked vertically.
+- [x] Preserve the existing laptop proportions and layout.
+
+### Wall of Fame
+- [x] Add a main “Wall of Fame” page using praise from `/home/ubuntu/upload/WhatsAppImage2026-11-29at18.09.22.pdf`.
+- [x] Do not reveal anyone’s name; “haripriya mishra is okay.” Remove other sender names and identifiers from all displayed praise.
+
+### Industries
+- [x] Add a main “Industries” page for these organizations: Padmanabhan — Clothing; Between Beats — Dance Community; KRA — Real estate; Bharat Ke Super Founders — Reality Show; Basesh Gala — Business Coach Personal Branding; Dr Noble Inasu — Personal branding; Elcen Machines — Manufacturing; Neo Sapients — AI Software; Zindagi — AI start-up; Vimson Coatings — Manufacturing; Pooja Nalawade — Insurance Personal Branding; GetBelong — Fintech start-up.
+- [ ] Find and use the matching organizations’ logos; do not substitute lookalikes for uncertain identities. Nine of twelve logos are in place; exact identity confirmation is still needed for Between Beats, KRA, and Zindagi.
+- [x] Attach nine independently verified official logos and preserve their source URLs in `docs/industry-logo-sources.md`.
+- [ ] Confirm the exact official logo identities for Between Beats, KRA, and Zindagi before adding marks.
+- [x] Keep each supplied industry label hidden until someone touches/selects its wall item; support keyboard activation as an accessible equivalent.
+- [x] Treat this list as the initial set; more organizations may be added later.

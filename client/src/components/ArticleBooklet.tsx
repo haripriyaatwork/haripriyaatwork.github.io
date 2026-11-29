@@ -50,7 +50,7 @@ export function ArticleBooklet({ anchorId, title, source, description, articles 
             <DialogTitle className="article-booklet-title">{title}</DialogTitle>
             <DialogDescription className="article-booklet-description">Choose a title from the contents to view its article details and open the original source.</DialogDescription>
           </div>
-          <DialogClose className="article-booklet-close" aria-label="Close booklet"><X size={19} /></DialogClose>
+          <DialogClose className="article-booklet-close" aria-label="Close booklet"><X size={19} /><span className="article-booklet-close-label">Exit</span></DialogClose>
         </header>
 
         <div className="article-booklet-reader">
