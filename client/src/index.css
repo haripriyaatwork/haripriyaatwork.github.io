@@ -527,5 +527,4 @@ body{font-size:16px}
 @media(max-width:800px){.skill-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.skill-group,.skill-group:nth-child(2),.skill-group:nth-child(3){grid-column:span 1}.skill-group{padding:17px 14px 18px}}
 @media(max-width:520px){.skill-directory{grid-template-columns:1fr;gap:8px}.skill-group,.skill-group:nth-child(2),.skill-group:nth-child(3){grid-column:1}.skill-group ul{gap:6px}.skill-group li{font-size:10px}}
 
-/* Keep the accent phrase legible against the same-color spectrum band. */
-.pink-heading-accent{display:inline-block;padding:0 .12em .04em;background:#130b0e;color:var(--pink);box-shadow:0 0 0 1px rgba(var(--pink-rgb),.38),0 0 20px rgba(var(--pink-rgb),.22);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.skill-directory-filtered .skill-group{grid-column:1/-1}

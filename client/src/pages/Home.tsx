@@ -22,6 +22,7 @@ const skills = [
 
 export default function Home() {
   const [identity, setIdentity] = useState(identities[0].label);
+  const [selectedSkillCategory, setSelectedSkillCategory] = useState<string | null>(null);
 
   return (
     <>
@@ -64,8 +65,14 @@ export default function Home() {
             </div>
             <p>In communication, there isn’t much I don’t want to do.</p>
           </div>
-          <div className="skill-directory" aria-label="Areas of expertise">
-            {skills.map(({ category, items }) => (
+          <div className="skill-tabs" role="group" aria-label="Filter interests by category">
+            <button type="button" className={selectedSkillCategory === null ? "skill-tab active" : "skill-tab"} aria-pressed={selectedSkillCategory === null} onClick={() => setSelectedSkillCategory(null)}>ALL</button>
+            {skills.map(({ category }) => (
+              <button type="button" className={selectedSkillCategory === category ? "skill-tab active" : "skill-tab"} aria-pressed={selectedSkillCategory === category} onClick={() => setSelectedSkillCategory(category)} key={category}>{category}</button>
+            ))}
+          </div>
+          <div className={selectedSkillCategory ? "skill-directory skill-directory-filtered" : "skill-directory"} aria-label="Areas of expertise">
+            {skills.filter(({ category }) => selectedSkillCategory === null || selectedSkillCategory === category).map(({ category, items }) => (
               <article className="skill-group" key={category}>
                 <h3>{category}</h3>
                 <ul>
@@ -88,7 +95,7 @@ export default function Home() {
         <div className="archive-teasers">
           <Link href="/work" className="archive-teaser"><span>WRITING</span><strong>Articles, essays, journalism</strong><ArrowDownRight size={19} /></Link>
           <Link href="/thinking" className="archive-teaser"><span>THINKING</span><strong>Poetry, opinions, observations, unfinished thoughts</strong><ArrowDownRight size={19} /></Link>
-          <Link href="/results" className="archive-teaser"><span>RESULTS</span><strong>The numbers part, eventually</strong><ArrowDownRight size={19} /></Link>
+          <Link href="/results" className="archive-teaser"><span>PROOF</span><strong>The numbers part, eventually</strong><ArrowDownRight size={19} /></Link>
         </div>
       </section>
 
