@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowDownRight } from "lucide-react";
 
 type Organization = {
   name: string;
@@ -32,7 +31,7 @@ export default function Industries() {
         <header className="page-intro industries-intro">
           <span className="eyebrow">THE PEOPLE & ORGANIZATIONS</span>
           <h1>Industries <em>Wall</em></h1>
-          <p>Tap or click an organization to reveal its industry.</p>
+          <p>Tap a circle to reveal its industry.</p>
         </header>
 
         <section className="industries-board" aria-label="Organizations and their industries">
@@ -47,18 +46,26 @@ export default function Industries() {
                 aria-label={`${organization.name}${isOpen ? ` — ${organization.industry}` : " — reveal industry"}`}
                 onClick={() => setOpenOrganization(isOpen ? null : organization.name)}
               >
-                <span className="industry-tile-number">{String(index + 1).padStart(2, "0")}</span>
-                <span className="industry-brand-area">
+                <span className="industry-tile-number decorative-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="industry-brand-area" aria-hidden={isOpen}>
                   {organization.logo ? (
-                    <img className={`industry-logo${organization.logoTone ? ` industry-logo--${organization.logoTone}` : ""}`} src={organization.logo} alt={`${organization.name} logo`} loading="lazy" />
+                    <img
+                      className={`industry-logo${organization.logoTone ? ` industry-logo--${organization.logoTone}` : ""}`}
+                      src={organization.logo}
+                      alt={`${organization.name} logo`}
+                      loading="lazy"
+                    />
                   ) : (
-                    <span className="industry-logo-pending"><span>Logo to be confirmed</span><small>identity check</small></span>
+                    <span className="industry-logo-pending">
+                      <span>Logo to be confirmed</span>
+                      <small>identity check</small>
+                    </span>
                   )}
                 </span>
-                <span className="industry-name">{organization.name}</span>
                 <span className="industry-reveal" aria-hidden={!isOpen}>
-                  <span>({organization.industry})</span>
-                  <ArrowDownRight size={16} aria-hidden="true" />
+                  <span>{organization.industry}</span>
                 </span>
               </button>
             );

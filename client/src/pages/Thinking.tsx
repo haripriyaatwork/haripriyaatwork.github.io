@@ -31,7 +31,7 @@ export default function Thinking() {
 
   return <section className="page container thinking-page">
     <div className="page-intro">
-      <span className="eyebrow">04 / Exploration</span>
+      <span className="eyebrow" data-section-number="04">Exploration</span>
       <h1>THINGS I<br /><em>THINK ABOUT.</em></h1>
       <p>Work is what I make for a brief. Thinking is what stays with me after.</p>
     </div>
@@ -63,15 +63,15 @@ export default function Thinking() {
     </section>
 
     <section className="poetry-archive" id="poetry">
-      <div className="poetry-archive-heading"><div><span className="eyebrow">05 / Poetry</span><h2>A quieter<br /><em>archive.</em></h2></div></div>
+      <div className="poetry-archive-heading"><div><span className="eyebrow" data-section-number="05">Poetry</span><h2>A quieter<br /><em>archive.</em></h2></div></div>
       <div className="poetry-layout">
         <nav className="poem-index" aria-label="Poem titles">
           {poems.map((item, index) => <button className={selectedPoem === index ? "active" : ""} onClick={() => setSelectedPoem(index)} key={item.title}>
-            <span>{String(index + 1).padStart(2, "0")}</span>{item.title}
+            <span className="decorative-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.title}
           </button>)}
         </nav>
         <article className="poem-reader">
-          <span className="project-number">POEM / {String(selectedPoem + 1).padStart(2, "0")}</span>
+          <span className="project-number">POEM</span>
           <h3>{poem.title}</h3>
           {poem.titleNote && <small>{poem.titleNote}</small>}
           <div className="poem-body">{poem.body}</div>

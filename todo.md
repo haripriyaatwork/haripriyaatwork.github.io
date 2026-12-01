@@ -426,3 +426,8 @@ Completed in this revision: removed the duplicate platform list, removed Reddit 
 - [x] Use authentic praise-message screenshots cropped from the supplied review PDF instead of retyped quote cards.
 - [x] Keep Wall of Fame to a black board, a centered title in the existing fonts, and dispersed screenshots only.
 - [x] Crop reviewer names, faces, and unrelated chat from screenshots while retaining the permitted Haripriya Mishra mentions.
+
+
+## Follow-up — hide decorative indices and make Industries circle-only
+- [x] Remove decorative section and item sequence numbers from public-facing page labels while retaining useful internal ordering data; preserve factual metrics, dates, and booklet page controls.
+- [x] Replace square Industries tiles with circular logo buttons only; tapping/clicking a circle fills it with the selected accent color and reveals the industry inside the circle.
