@@ -203,8 +203,8 @@ body{font-size:16px}
 .circular-identity-stage .hero-portrait-cutout{height:122%;top:-10%;object-position:center 8%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 84%);mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 84%)}
 @media(max-width:800px){.circular-identity-stage .hero-portrait-cutout{height:122%;top:-10%;object-position:center 8%;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 84%);mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 84%)}}
 
-/* Spectrum heading accent: keep the phrase “of interests.” in the signature pink. */
-.pink-heading-accent{color:var(--pink)}
+/* Keep the full spectrum headline readable against its accent-color band. */
+.pink-heading-accent{color:inherit}
 
 /* Face-centering correction: lower the source image within the disc so the full face sits near the circle center. */
 .circular-identity-stage .hero-portrait-cutout{width:122%;height:122%;top:-3%;left:50%;transform:translateX(-50%);object-position:center 0%}
