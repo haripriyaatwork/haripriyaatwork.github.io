@@ -31,7 +31,7 @@ export default function Thinking() {
 
   return <section className="page container thinking-page">
     <div className="page-intro">
-      <span className="eyebrow" data-section-number="04">Exploration</span>
+
       <h1>THINGS I<br /><em>THINK ABOUT.</em></h1>
       <p>Work is what I make for a brief. Thinking is what stays with me after.</p>
     </div>

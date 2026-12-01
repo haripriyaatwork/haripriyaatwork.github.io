@@ -431,3 +431,7 @@ Completed in this revision: removed the duplicate platform list, removed Reddit 
 ## Follow-up — hide decorative indices and make Industries circle-only
 - [x] Remove decorative section and item sequence numbers from public-facing page labels while retaining useful internal ordering data; preserve factual metrics, dates, and booklet page controls.
 - [x] Replace square Industries tiles with circular logo buttons only; tapping/clicking a circle fills it with the selected accent color and reveals the industry inside the circle.
+
+## Follow-up — remove generic eyebrows and keep Home interests open
+- [x] Remove the standalone “Exploration” and “Proof” page-intro eyebrow labels from the website; use “RESULTS” rather than “PROOF” on the Home archive teaser.
+- [x] Keep every category and skill under Home’s “A plethora of interests” visible by default, without requiring category selection.
