@@ -707,3 +707,7 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .footer-layered-heart:active{transform:scale(.96)}
 @media(max-width:800px){.footer-layered-heart{width:min(72vw,280px);height:min(72vw,280px)}}
 @media(prefers-reduced-motion:reduce){.footer-layered-heart span{animation:none}.footer-layered-heart__outer{transform:scale(.98)}.footer-layered-heart__middle{transform:scale(.7)}.footer-layered-heart__inner{transform:scale(.42)}}
+
+/* Keep the layered heart large on the live footer; its spans inherit these dimensions. */
+.footer-layered-heart{font-size:min(52vw,360px)}
+@media(max-width:800px){.footer-layered-heart{font-size:min(72vw,280px)}}
