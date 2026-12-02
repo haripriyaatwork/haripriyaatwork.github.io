@@ -39,18 +39,18 @@ type IntroStage = "loading" | "palette" | "transition" | "complete";
 
 type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
 
-const footerHeartSlots = Array.from({ length: 15 }, (_, index) => {
-  const rise = 178 + (index % 4) * 14;
+const footerHeartSlots = Array.from({ length: 24 }, (_, index) => {
+  const rise = 190 + (index % 4) * 12;
   return {
-    x: `${13 + (index * 74) / 14}%`,
-    delay: `${index * 190}ms`,
-    duration: `${4800 + (index % 5) * 350}ms`,
-    drift: `${((index % 5) - 2) * 8}px`,
-    midDrift: `${((index % 4) - 1.5) * 9}px`,
+    x: `${4 + (index * 92) / 23}%`,
+    delay: `${index * 115}ms`,
+    duration: `${5200 + (index % 5) * 300}ms`,
+    drift: `${((index % 5) - 2) * 6}px`,
+    midDrift: `${((index % 4) - 1.5) * 6}px`,
     rise: `${rise}px`,
-    midRise: `${Math.round(rise * 0.48)}px`,
+    midRise: `${Math.round(rise * 0.45)}px`,
     lateRise: `${Math.round(rise * 0.78)}px`,
-    size: `${54 + (index % 4) * 4}px`,
+    size: `${72 + (index % 5) * 4}px`,
   };
 });
 
