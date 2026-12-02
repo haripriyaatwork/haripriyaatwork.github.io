@@ -39,18 +39,19 @@ type IntroStage = "loading" | "palette" | "transition" | "complete";
 
 type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
 
-const footerHeartSlots = Array.from({ length: 24 }, (_, index) => {
-  const rise = 190 + (index % 4) * 12;
+const footerHeartSlots = Array.from({ length: 48 }, (_, index) => {
+  const rise = 145 + (index % 7) * 13;
   return {
-    x: `${4 + (index * 92) / 23}%`,
-    delay: `${index * 115}ms`,
-    duration: `${5200 + (index % 5) * 300}ms`,
-    drift: `${((index % 5) - 2) * 6}px`,
-    midDrift: `${((index % 4) - 1.5) * 6}px`,
+    x: `${4 + (index * 92) / 47}%`,
+    bottom: `${((index * 37) % 61) + 1}%`,
+    delay: `${index * 65}ms`,
+    duration: `${4700 + (index % 5) * 260}ms`,
+    drift: `${((index % 5) - 2) * 7}px`,
+    midDrift: `${((index % 4) - 1.5) * 7}px`,
     rise: `${rise}px`,
     midRise: `${Math.round(rise * 0.45)}px`,
     lateRise: `${Math.round(rise * 0.78)}px`,
-    size: `${72 + (index % 5) * 4}px`,
+    size: `${76 + (index % 5) * 4}px`,
   };
 });
 
@@ -277,7 +278,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="site-footer" ref={footerRef}>
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
         <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} aria-hidden="true">
-          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-delay": slot.delay, "--heart-duration": slot.duration, "--heart-drift": slot.drift, "--heart-mid-drift": slot.midDrift, "--heart-rise": slot.rise, "--heart-mid-rise": slot.midRise, "--heart-late-rise": slot.lateRise, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
+          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-bottom": slot.bottom, "--heart-delay": slot.delay, "--heart-duration": slot.duration, "--heart-drift": slot.drift, "--heart-mid-drift": slot.midDrift, "--heart-rise": slot.rise, "--heart-mid-rise": slot.midRise, "--heart-late-rise": slot.lateRise, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
         </div>
       </footer>
     </div>

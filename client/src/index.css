@@ -543,27 +543,28 @@ body{font-size:16px}
 .nav-heart-burst{position:fixed;z-index:120;pointer-events:none;color:var(--pink);font:14px/1 Arial,sans-serif;text-shadow:0 0 7px rgba(var(--pink-rgb),.8),0 0 16px rgba(var(--pink-rgb),.42);opacity:0;transform:translate(-50%,-50%) scale(.35);animation:nav-heart-flow 760ms var(--ease) var(--heart-delay) both;will-change:transform,opacity}
 @keyframes nav-heart-flow{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--heart-dx)),calc(-50% + var(--heart-dy))) scale(.08) rotate(var(--heart-rotation))}}
 
-/* A dedicated lower footer strip gives large, simple hearts room to rise and sway. */
+/* A full-footer field of large, simple hearts rises behind the footer controls. */
 .site-footer {
   position: relative;
   isolation: isolate;
-  min-height: 350px;
-  padding: 32px 40px 0;
+  min-height: 380px;
+  padding: 32px 40px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  overflow: hidden;
 }
-.site-footer > div:not(.footer-heart-rise) { position: relative; z-index: 1; }
+.site-footer > div:not(.footer-heart-rise) { position: relative; z-index: 2; }
 .footer-meta {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 22px;
   width: 100%;
 }
-.footer-meta small { color: var(--muted); font-size: 10px; }
+.footer-meta small { color: var(--foreground); font-size: 10px; text-shadow: 0 1px 3px rgba(9, 9, 11, .95); }
 .palette-reopen {
   display: inline-flex;
   align-items: center;
@@ -583,19 +584,20 @@ body{font-size:16px}
 .palette-reopen:active { transform: scale(.97); }
 .palette-reopen:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 .footer-heart-rise {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 0;
-  flex: 0 0 auto;
+  flex: none;
   width: 100%;
-  height: 320px;
-  margin-top: 6px;
+  height: 100%;
+  margin: 0;
   overflow: hidden;
   pointer-events: none;
 }
 .footer-heart-rise i {
   position: absolute;
   left: var(--heart-x);
-  bottom: 0;
+  bottom: var(--heart-bottom);
   display: block;
   color: var(--pink);
   font: normal var(--heart-size)/1 Arial, sans-serif;
@@ -622,12 +624,11 @@ body{font-size:16px}
   100% { opacity: 0; transform: translate3d(0, calc(0px - var(--heart-rise)), 0) scale(.84); }
 }
 @media (max-width: 800px) {
-  .site-footer { min-height: 0; display: flex; padding: 30px 22px 0; }
+  .site-footer { min-height: 360px; display: flex; padding: 30px 22px; }
   .footer-meta { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .footer-heart-rise { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: end; height: 250px; margin-top: 16px; }
-  .footer-heart-rise i { display: none; position: relative; left: auto; bottom: 0; justify-self: center; font-size: clamp(50px, 14vw, 62px); }
-  .footer-heart-rise i:nth-child(4n + 2) { display: block; }
-  .footer-heart-rise.is-active i:nth-child(4n + 2) { animation-name: footer-heart-float-mobile; }
+  .footer-heart-rise i { display: none; font-size: clamp(48px, 14vw, 60px); }
+  .footer-heart-rise i:nth-child(2n) { display: block; }
+  .footer-heart-rise.is-active i:nth-child(2n) { animation-name: footer-heart-float-mobile; }
 }
 @media (prefers-reduced-motion: reduce) {
   .footer-heart-rise i { animation: none; opacity: .78; transform: translateX(-50%); }
@@ -635,3 +636,7 @@ body{font-size:16px}
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) {
   .footer-heart-rise i { transform: none; }
 }
+
+/* Lora carries the readable copy; DM Sans remains reserved for interface labels and controls. */
+body { font-family: "Lora", Georgia, serif; }
+button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta small { font-family: "DM Sans", sans-serif; }
