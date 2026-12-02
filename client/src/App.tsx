@@ -39,14 +39,20 @@ type IntroStage = "loading" | "palette" | "transition" | "complete";
 
 type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
 
-const footerHeartSlots = Array.from({ length: 24 }, (_, index) => ({
-  x: `${((index + 0.5) / 24) * 100}%`,
-  delay: `${index * 145}ms`,
-  duration: `${4200 + (index % 5) * 280}ms`,
-  drift: `${((index % 5) - 2) * 9}px`,
-  rise: `${76 + (index % 4) * 14}px`,
-  size: `${30 + (index % 4) * 3}px`,
-}));
+const footerHeartSlots = Array.from({ length: 15 }, (_, index) => {
+  const rise = 178 + (index % 4) * 14;
+  return {
+    x: `${13 + (index * 74) / 14}%`,
+    delay: `${index * 190}ms`,
+    duration: `${4800 + (index % 5) * 350}ms`,
+    drift: `${((index % 5) - 2) * 8}px`,
+    midDrift: `${((index % 4) - 1.5) * 9}px`,
+    rise: `${rise}px`,
+    midRise: `${Math.round(rise * 0.48)}px`,
+    lateRise: `${Math.round(rise * 0.78)}px`,
+    size: `${54 + (index % 4) * 4}px`,
+  };
+});
 
 export function EmptyState({ label = "CONTENT TO BE PROVIDED", detail = "This space is designed and ready for the real material." }: { label?: string; detail?: string }) {
   return <div className="empty-state"><span className="empty-bracket">[</span><div><strong>{label}</strong><p>{detail}</p></div><span className="empty-bracket">]</span></div>;
@@ -269,10 +275,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </header>
       <main tabIndex={-1}>{children}</main>
       <footer className="site-footer" ref={footerRef}>
-        <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} aria-hidden="true">
-          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-delay": slot.delay, "--heart-duration": slot.duration, "--heart-drift": slot.drift, "--heart-rise": slot.rise, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
-        </div>
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
+        <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} aria-hidden="true">
+          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-delay": slot.delay, "--heart-duration": slot.duration, "--heart-drift": slot.drift, "--heart-mid-drift": slot.midDrift, "--heart-rise": slot.rise, "--heart-mid-rise": slot.midRise, "--heart-late-rise": slot.lateRise, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
+        </div>
       </footer>
     </div>
     {navigationHearts.map((heart) => <span key={heart.id} className="nav-heart-burst" aria-hidden="true" style={{ left: heart.x, top: heart.y, "--heart-dx": `${heart.dx}px`, "--heart-dy": `${heart.dy}px`, "--heart-delay": `${heart.delay}ms`, "--heart-rotation": `${heart.rotation}deg` } as CSSProperties} onAnimationEnd={() => setNavigationHearts((current) => current.filter((item) => item.id !== heart.id))}>♥</span>)}

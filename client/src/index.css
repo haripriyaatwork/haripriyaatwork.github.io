@@ -543,14 +543,15 @@ body{font-size:16px}
 .nav-heart-burst{position:fixed;z-index:120;pointer-events:none;color:var(--pink);font:14px/1 Arial,sans-serif;text-shadow:0 0 7px rgba(var(--pink-rgb),.8),0 0 16px rgba(var(--pink-rgb),.42);opacity:0;transform:translate(-50%,-50%) scale(.35);animation:nav-heart-flow 760ms var(--ease) var(--heart-delay) both;will-change:transform,opacity}
 @keyframes nav-heart-flow{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--heart-dx)),calc(-50% + var(--heart-dy))) scale(.08) rotate(var(--heart-rotation))}}
 
-/* Heart-shaped balloons rise from the footer, with fine strings and a soft, airy finish. */
+/* A dedicated lower footer strip gives large, simple hearts room to rise and sway. */
 .site-footer {
   position: relative;
   isolation: isolate;
-  min-height: 220px;
-  padding: 36px 40px 126px;
+  min-height: 350px;
+  padding: 32px 40px 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
 }
 .site-footer > div:not(.footer-heart-rise) { position: relative; z-index: 1; }
 .footer-meta {
@@ -582,55 +583,44 @@ body{font-size:16px}
 .palette-reopen:active { transform: scale(.97); }
 .palette-reopen:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
 .footer-heart-rise {
-  position: absolute;
-  inset: auto 0 0;
+  position: relative;
   z-index: 0;
-  height: 116px;
-  overflow: visible;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 292px;
+  margin-top: 6px;
+  overflow: hidden;
   pointer-events: none;
 }
 .footer-heart-rise i {
   position: absolute;
   left: var(--heart-x);
-  bottom: 12px;
+  bottom: 0;
   display: block;
-  width: var(--heart-size);
-  height: calc(var(--heart-size) + 14px);
   color: var(--pink);
   font: normal var(--heart-size)/1 Arial, sans-serif;
   text-align: center;
-  text-shadow: 0 0 8px rgba(var(--pink-rgb), .55), 0 0 18px rgba(var(--pink-rgb), .22);
+  text-shadow: 0 3px 12px rgba(var(--pink-rgb), .24);
   opacity: 0;
-  filter: drop-shadow(0 2px 5px rgba(var(--pink-rgb), .2));
   will-change: transform, opacity;
 }
-.footer-heart-rise i::after {
-  content: "";
-  position: absolute;
-  top: 78%;
-  left: 50%;
-  width: 1px;
-  height: calc(var(--heart-size) + 4px);
-  background: linear-gradient(to bottom, rgba(var(--pink-rgb), .8), rgba(var(--pink-rgb), .12));
-  transform: translateX(-50%);
-}
 .footer-heart-rise.is-active i {
-  animation: footer-heart-balloon var(--heart-duration) cubic-bezier(.2, .65, .25, 1) var(--heart-delay) infinite both;
+  animation: footer-heart-float var(--heart-duration) cubic-bezier(.2, .65, .25, 1) var(--heart-delay) infinite both;
 }
-@keyframes footer-heart-balloon {
-  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.78); }
-  12% { opacity: .9; }
-  68% { opacity: .72; }
-  100% { opacity: 0; transform: translate3d(var(--heart-drift), calc(0px - var(--heart-rise)), 0) scale(.86); }
+@keyframes footer-heart-float {
+  0% { opacity: 0; transform: translate3d(-50%, 10px, 0) scale(.72); }
+  14% { opacity: .96; }
+  44% { opacity: .9; transform: translate3d(calc(-50% + var(--heart-mid-drift)), calc(0px - var(--heart-mid-rise)), 0) scale(1.04); }
+  70% { opacity: .72; transform: translate3d(calc(-50% - var(--heart-mid-drift)), calc(0px - var(--heart-late-rise)), 0) scale(.98); }
+  100% { opacity: 0; transform: translate3d(calc(-50% + var(--heart-drift)), calc(0px - var(--heart-rise)), 0) scale(.84); }
 }
 @media (max-width: 800px) {
-  .site-footer { min-height: 190px; padding: 30px 22px 112px; }
+  .site-footer { min-height: 0; display: flex; padding: 30px 22px 0; }
   .footer-meta { align-items: flex-start; flex-direction: column; gap: 14px; }
-  .footer-heart-rise { height: 100px; }
-  .footer-heart-rise i:nth-child(odd) { display: none; }
-  .footer-heart-rise i { font-size: clamp(20px, 7vw, 26px); }
+  .footer-heart-rise { height: 250px; margin-top: 16px; }
+  .footer-heart-rise i { display: none; font-size: clamp(42px, 12vw, 54px); }
+  .footer-heart-rise i:nth-child(3n + 2) { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .footer-heart-rise i,
-  .footer-heart-rise.is-active i { animation: none; opacity: .78; transform: none; }
+  .footer-heart-rise i { animation: none; opacity: .78; transform: translateX(-50%); }
 }
