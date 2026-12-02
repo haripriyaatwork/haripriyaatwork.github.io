@@ -37,6 +37,16 @@ const palettes = [
 
 type IntroStage = "loading" | "palette" | "transition" | "complete";
 
+type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
+
+const footerHeartSlots = Array.from({ length: 24 }, (_, index) => ({
+  x: `${((index + 0.5) / 24) * 100}%`,
+  delay: `${(index % 8) * 55}ms`,
+  drift: `${((index % 5) - 2) * 8}px`,
+  duration: `${1650 + (index % 5) * 130}ms`,
+  size: `${8 + (index % 4) * 2}px`,
+}));
+
 export function EmptyState({ label = "CONTENT TO BE PROVIDED", detail = "This space is designed and ready for the real material." }: { label?: string; detail?: string }) {
   return <div className="empty-state"><span className="empty-bracket">[</span><div><strong>{label}</strong><p>{detail}</p></div><span className="empty-bracket">]</span></div>;
 }
@@ -139,6 +149,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [introStage, setIntroStage] = useState<IntroStage>("loading");
   const [paletteId, setPaletteId] = useState("pink");
   const [revealStyle, setRevealStyle] = useState<CSSProperties>({});
+  const [navigationHearts, setNavigationHearts] = useState<NavigationHeart[]>([]);
+  const [footerHeartsActive, setFooterHeartsActive] = useState(false);
+  const footerRef = useRef<HTMLElement | null>(null);
+  const lastPointerPosition = useRef<{ x: number; y: number } | null>(null);
+  const pointerDirection = useRef({ x: 0, y: -1 });
+  const navigationHeartId = useRef(0);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIntroStage("palette"), 950);
@@ -153,6 +169,59 @@ export function SiteShell({ children }: { children: ReactNode }) {
     document.documentElement.style.setProperty("--pink-rgb", palette.rgb);
     document.documentElement.style.setProperty("--deep-rgb", palette.deepRgb);
   }, [paletteId]);
+
+  useEffect(() => {
+    const trackPointerDirection = (event: PointerEvent) => {
+      const previous = lastPointerPosition.current;
+      if (previous) {
+        const dx = event.clientX - previous.x;
+        const dy = event.clientY - previous.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance > 2) pointerDirection.current = { x: dx / distance, y: dy / distance };
+      }
+      lastPointerPosition.current = { x: event.clientX, y: event.clientY };
+    };
+    window.addEventListener("pointermove", trackPointerDirection, { passive: true });
+    return () => window.removeEventListener("pointermove", trackPointerDirection);
+  }, []);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer) return;
+    setFooterHeartsActive(false);
+    if (!("IntersectionObserver" in window)) {
+      setFooterHeartsActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setFooterHeartsActive(entry.isIntersecting), { threshold: 0.08 });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [location]);
+
+  const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setOpen(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = event.detail === 0 ? bounds.left + bounds.width / 2 : event.clientX;
+    const y = event.detail === 0 ? bounds.top + bounds.height / 2 : event.clientY;
+    const direction = event.detail === 0 ? { x: 0, y: -1 } : pointerDirection.current;
+    const hearts = Array.from({ length: 5 }, (_, index) => {
+      const spread = (index - 2) * 0.17;
+      const dx = direction.x * Math.cos(spread) - direction.y * Math.sin(spread);
+      const dy = direction.x * Math.sin(spread) + direction.y * Math.cos(spread);
+      const distance = 38 + (index % 3) * 10;
+      return {
+        id: navigationHeartId.current++,
+        x,
+        y,
+        dx: Math.round(dx * distance),
+        dy: Math.round(dy * distance),
+        delay: index * 24,
+        rotation: (index - 2) * 32,
+      };
+    });
+    setNavigationHearts((current) => [...current, ...hearts].slice(-30));
+  };
 
   const choosePalette = (nextPaletteId: string, event: MouseEvent<HTMLButtonElement>) => {
     const palette = palettes.find((item) => item.id === nextPaletteId) || palettes[0];
@@ -185,10 +254,29 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return <div className="site-shell">
     <HeartCursor pickerOpen={introStage === "palette"} />
     <div className={siteContentClass} aria-hidden={introActive} inert={introActive || undefined}>
-      <header className="site-header"><Link href="/" className="brand-lockup" onClick={() => setOpen(false)}><span>HARIPRIYA<br /><b>MISHRA</b></span></Link><button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button><nav className={open ? "main-nav is-open" : "main-nav"}>{navItems.map((item) => <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={item.cta ? "nav-cta" : location === item.href ? "nav-link active" : "nav-link"}>{item.label}{item.cta && <ArrowUpRight size={14} />}</Link>)}</nav></header>
+      <header className="site-header">
+        <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}><span>HARIPRIYA<br /><b>MISHRA</b></span></Link>
+        <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+        <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
+          {navItems.map((item) => {
+            const isActive = location === item.href;
+            return <Link key={item.href} href={item.href} onClick={handleNavigationClick} className={`nav-link${isActive ? " active" : ""}${item.cta ? " nav-link--cta" : ""}`} aria-current={isActive ? "page" : undefined}>
+              {item.label}{item.cta && <ArrowUpRight size={14} />}
+            </Link>;
+          })}
+        </nav>
+      </header>
       <main tabIndex={-1}>{children}</main>
-      <footer className="site-footer"><div><span className="eyebrow">Haripriya Mishra</span><p>Communicator · Writer · Researcher · Strategist · Creator</p></div><div className="footer-nav">{navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div><div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra</small></div></footer>
+      <footer className="site-footer" ref={footerRef}>
+        <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} aria-hidden="true">
+          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-delay": slot.delay, "--heart-drift": slot.drift, "--heart-duration": slot.duration, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
+        </div>
+        <div><span className="eyebrow">Haripriya Mishra</span><p>Communicator · Writer · Researcher · Strategist · Creator</p></div>
+        <div className="footer-nav">{navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>
+        <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra</small></div>
+      </footer>
     </div>
+    {navigationHearts.map((heart) => <span key={heart.id} className="nav-heart-burst" aria-hidden="true" style={{ left: heart.x, top: heart.y, "--heart-dx": `${heart.dx}px`, "--heart-dy": `${heart.dy}px`, "--heart-delay": `${heart.delay}ms`, "--heart-rotation": `${heart.rotation}deg` } as CSSProperties} onAnimationEnd={() => setNavigationHearts((current) => current.filter((item) => item.id !== heart.id))}>♥</span>)}
     {introStage === "loading" && <div className="site-loader" role="status" aria-label="Loading portfolio"><div className="loader-heart">♥</div><span>HARIPRIYA AT WORK</span></div>}
     {introStage === "palette" && <PalettePicker onChoose={choosePalette} />}
     {introStage === "transition" && <PaletteTransition style={revealStyle} onComplete={() => setIntroStage("complete")} />}

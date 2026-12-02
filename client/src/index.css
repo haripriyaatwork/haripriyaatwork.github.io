@@ -528,3 +528,25 @@ body{font-size:16px}
 @media(max-width:520px){.skill-directory{grid-template-columns:1fr;gap:8px}.skill-group,.skill-group:nth-child(2),.skill-group:nth-child(3){grid-column:1}.skill-group ul{gap:6px}.skill-group li{font-size:10px}}
 
 .skill-directory-filtered .skill-group{grid-column:1/-1}
+
+
+/* Palette-aware page buttons: the current page is filled; other links stay transparent with an accent border. */
+.site-header .main-nav{gap:7px}
+.site-header .main-nav .nav-link{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:7px 9px;border:1px solid var(--pink);background:transparent;color:var(--foreground);font-size:9px;line-height:1;letter-spacing:.065em;text-transform:uppercase;white-space:nowrap;transition:transform .18s var(--ease),background .18s var(--ease),color .18s var(--ease),box-shadow .18s var(--ease)}
+.site-header .main-nav .nav-link:hover:not(.active){transform:translateY(-1px);color:var(--pink);box-shadow:0 0 0 1px rgba(var(--pink-rgb),.12),0 0 15px rgba(var(--pink-rgb),.16)}
+.site-header .main-nav .nav-link.active{z-index:1;background:var(--pink);border-color:var(--pink);color:#130b0e;font-weight:700;transform:scale(1.06);box-shadow:0 0 16px rgba(var(--pink-rgb),.2)}
+.site-header .main-nav .nav-link:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media(max-width:1100px) and (min-width:801px){.site-header{padding-left:22px;padding-right:22px}.site-header .main-nav{gap:4px}.site-header .main-nav .nav-link{min-height:31px;padding:6px 7px;font-size:8px;letter-spacing:.04em}.site-header .brand-lockup{font-size:10px}}
+@media(max-width:800px){.site-header .main-nav{gap:10px}.site-header .main-nav .nav-link{min-width:150px;min-height:38px;padding:9px 12px;justify-content:space-between;font-size:10px}.site-header .main-nav .nav-link.active{transform:scale(1.025);transform-origin:left center}}
+
+/* Brief heart particles follow the pointer's last travel direction from a page-link click. */
+.nav-heart-burst{position:fixed;z-index:120;pointer-events:none;color:var(--pink);font:14px/1 Arial,sans-serif;text-shadow:0 0 7px rgba(var(--pink-rgb),.8),0 0 16px rgba(var(--pink-rgb),.42);opacity:0;transform:translate(-50%,-50%) scale(.35);animation:nav-heart-flow 760ms var(--ease) var(--heart-delay) both;will-change:transform,opacity}
+@keyframes nav-heart-flow{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(0)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--heart-dx)),calc(-50% + var(--heart-dy))) scale(.08) rotate(var(--heart-rotation))}}
+
+/* A line of palette-colored hearts bubbles up when the page footer enters view. */
+.site-footer{position:relative;isolation:isolate}
+.site-footer>div:not(.footer-heart-rise){position:relative;z-index:1}
+.footer-heart-rise{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none}
+.footer-heart-rise i{position:absolute;left:var(--heart-x);bottom:0;color:var(--pink);font:normal var(--heart-size)/1 Arial,sans-serif;text-shadow:0 0 6px rgba(var(--pink-rgb),.72),0 0 15px rgba(var(--pink-rgb),.32);opacity:0;will-change:transform,opacity}
+.footer-heart-rise.is-active i{animation:footer-heart-bubble var(--heart-duration) cubic-bezier(.2,.65,.25,1) var(--heart-delay) both}
+@keyframes footer-heart-bubble{0%{opacity:0;transform:translate3d(0,12px,0) scale(.42)}16%{opacity:.78}68%{opacity:.55}100%{opacity:0;transform:translate3d(var(--heart-drift),-138px,0) scale(.08)}}
