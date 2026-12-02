@@ -332,11 +332,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="site-footer" ref={footerRef}>
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
         <div className={`footer-heart-rise footer-layered-heart-stage${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive layered heart animation">
-          <button type="button" className="footer-layered-heart" aria-label="Touch the layered heart" tabIndex={footerHeartsActive ? 0 : -1} onClick={pulseStaticFooterHeart}>
-            <span className="footer-layered-heart__outer" aria-hidden="true">♥</span>
-            <span className="footer-layered-heart__middle" aria-hidden="true">♥</span>
-            <span className="footer-layered-heart__inner" aria-hidden="true">♥</span>
-          </button>
+          <div className="footer-layered-heart-grid">
+            {Array.from({ length: 12 }, (_, index) => <button key={index} type="button" className="footer-layered-heart" aria-label="Touch layered heart" tabIndex={footerHeartsActive ? 0 : -1} style={{ "--heart-delay": `${index * -0.28}s` } as CSSProperties} onClick={pulseStaticFooterHeart}>
+              <span className="footer-layered-heart__outer" aria-hidden="true">♥</span>
+              <span className="footer-layered-heart__middle" aria-hidden="true">♥</span>
+              <span className="footer-layered-heart__inner" aria-hidden="true">♥</span>
+            </button>)}
+          </div>
         </div>
       </footer>
     </div>
