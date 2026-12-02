@@ -331,16 +331,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main tabIndex={-1}>{children}</main>
       <footer className="site-footer" ref={footerRef}>
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
-        <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive heart decorations">
-          <div className="footer-static-heart-layer">
-            {footerStaticHeartSlots.map((slot, index) => <button key={index} type="button" className={`footer-static-heart${index >= 8 ? " footer-static-heart--base" : ""}`} aria-label="Tap for a heart animation" tabIndex={footerHeartsActive ? 0 : -1} style={{ "--heart-x": slot.x, "--heart-y": slot.y, "--heart-size": slot.size } as CSSProperties} onClick={pulseStaticFooterHeart}>♥</button>)}
-          </div>
-          <div className="footer-floating-heart-layer">
-            {footerFloatingHearts.map((heart) => <button key={heart.id} type="button" className={`footer-floating-heart${heart.popping ? " is-popping" : ""}`} aria-label="Pop floating heart" tabIndex={footerHeartsActive ? 0 : -1} style={{ "--heart-x": heart.x, "--heart-bottom": heart.bottom, "--heart-delay": heart.delay, "--heart-duration": heart.duration, "--heart-drift": heart.drift, "--heart-mid-drift": heart.midDrift, "--heart-rise": heart.rise, "--heart-mid-rise": heart.midRise, "--heart-late-rise": heart.lateRise, "--heart-size": heart.size } as CSSProperties} onClick={() => popFooterFloatingHeart(heart.id)} onAnimationEnd={(event) => { if (event.target === event.currentTarget) restartFooterFloatingHeart(heart.id); }}>
-              ♥
-              {heart.popping && <span className="footer-heart-burst" aria-hidden="true">{footerHeartBurstDirections.map((particle, index) => <i key={index} style={{ "--burst-x": `${particle.x}px`, "--burst-y": `${particle.y}px`, "--burst-rotate": `${particle.rotate}deg`, "--burst-delay": `${index * 18}ms` } as CSSProperties}>♥</i>)}</span>}
-            </button>)}
-          </div>
+        <div className={`footer-heart-rise footer-layered-heart-stage${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive layered heart animation">
+          <button type="button" className="footer-layered-heart" aria-label="Touch the layered heart" tabIndex={footerHeartsActive ? 0 : -1} onClick={pulseStaticFooterHeart}>
+            <span className="footer-layered-heart__outer" aria-hidden="true">♥</span>
+            <span className="footer-layered-heart__middle" aria-hidden="true">♥</span>
+            <span className="footer-layered-heart__inner" aria-hidden="true">♥</span>
+          </button>
         </div>
       </footer>
     </div>
