@@ -39,21 +39,46 @@ type IntroStage = "loading" | "palette" | "transition" | "complete";
 
 type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
 
-const footerHeartSlots = Array.from({ length: 48 }, (_, index) => {
-  const rise = 145 + (index % 7) * 13;
+const footerStaticHeartSlots = [
+  ...Array.from({ length: 4 }, (_, index) => [
+    { x: `${5 + (index % 2) * 4}%`, y: `${28 + index * 16}%`, size: `${34 + (index % 3) * 4}px` },
+    { x: `${95 - (index % 2) * 4}%`, y: `${28 + index * 16}%`, size: `${34 + (index % 3) * 4}px` },
+  ]).flat(),
+  ...Array.from({ length: 10 }, (_, index) => ({
+    x: `${14 + (index * 72) / 9}%`,
+    y: `${84 + (index % 2) * 6}%`,
+    size: `${34 + (index % 4) * 4}px`,
+  })),
+];
+
+const footerFloatingHeartSlots = Array.from({ length: 10 }, (_, index) => {
+  const rise = 132 + (index % 5) * 19;
   return {
-    x: `${4 + (index * 92) / 47}%`,
-    bottom: `${((index * 37) % 61) + 1}%`,
-    delay: `${index * 65}ms`,
-    duration: `${4700 + (index % 5) * 260}ms`,
-    drift: `${((index % 5) - 2) * 7}px`,
-    midDrift: `${((index % 4) - 1.5) * 7}px`,
+    slot: index,
+    x: `${26 + (index * 48) / 9}%`,
+    bottom: `${5 + (index % 4) * 4}%`,
+    delay: `${index * 280}ms`,
+    duration: `${4700 + (index % 4) * 350}ms`,
+    drift: `${((index % 5) - 2) * 5}px`,
+    midDrift: `${((index % 4) - 1.5) * 5}px`,
     rise: `${rise}px`,
-    midRise: `${Math.round(rise * 0.45)}px`,
-    lateRise: `${Math.round(rise * 0.78)}px`,
-    size: `${76 + (index % 5) * 4}px`,
+    midRise: `${Math.round(rise * 0.48)}px`,
+    lateRise: `${Math.round(rise * 0.76)}px`,
+    size: `${34 + (index % 4) * 4}px`,
   };
 });
+
+type FooterFloatingHeart = typeof footerFloatingHeartSlots[number] & { id: number; popping: boolean };
+const footerHeartBurstDirections = [
+  { x: -26, y: -26, rotate: -28 },
+  { x: -13, y: -34, rotate: -16 },
+  { x: 4, y: -37, rotate: 8 },
+  { x: 22, y: -28, rotate: 24 },
+  { x: 30, y: -8, rotate: 38 },
+  { x: 18, y: 16, rotate: 18 },
+  { x: -5, y: 20, rotate: -12 },
+  { x: -28, y: 10, rotate: -34 },
+];
 
 export function EmptyState({ label = "CONTENT TO BE PROVIDED", detail = "This space is designed and ready for the real material." }: { label?: string; detail?: string }) {
   return <div className="empty-state"><span className="empty-bracket">[</span><div><strong>{label}</strong><p>{detail}</p></div><span className="empty-bracket">]</span></div>;
@@ -159,10 +184,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [revealStyle, setRevealStyle] = useState<CSSProperties>({});
   const [navigationHearts, setNavigationHearts] = useState<NavigationHeart[]>([]);
   const [footerHeartsActive, setFooterHeartsActive] = useState(false);
+  const [footerFloatingHearts, setFooterFloatingHearts] = useState<FooterFloatingHeart[]>(() => footerFloatingHeartSlots.map((slot) => ({ ...slot, id: slot.slot, popping: false })));
   const footerRef = useRef<HTMLElement | null>(null);
   const lastPointerPosition = useRef<{ x: number; y: number } | null>(null);
   const pointerDirection = useRef({ x: 0, y: -1 });
   const navigationHeartId = useRef(0);
+  const nextFooterFloatingHeartId = useRef(footerFloatingHeartSlots.length);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIntroStage("palette"), 950);
@@ -205,6 +232,33 @@ export function SiteShell({ children }: { children: ReactNode }) {
     observer.observe(footer);
     return () => observer.disconnect();
   }, [location]);
+
+  const pulseStaticFooterHeart = (event: MouseEvent<HTMLButtonElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    event.currentTarget.animate([
+      { transform: "translate(-50%, -50%) scale(1)", filter: "brightness(1)" },
+      { transform: "translate(-50%, -50%) scale(1.42) rotate(-12deg)", filter: "brightness(1.35)" },
+      { transform: "translate(-50%, -50%) scale(.9) rotate(8deg)", filter: "brightness(1.2)" },
+      { transform: "translate(-50%, -50%) scale(1)", filter: "brightness(1)" },
+    ], { duration: 620, easing: "cubic-bezier(.2,.8,.25,1)" });
+  };
+
+  const restartFooterFloatingHeart = (heartId: number) => {
+    setFooterFloatingHearts((current) => current.map((heart) => {
+      if (heart.id !== heartId || !heart.popping) return heart;
+      return { ...footerFloatingHeartSlots[heart.slot], id: nextFooterFloatingHeartId.current++, popping: false, delay: "0ms" };
+    }));
+  };
+
+  const popFooterFloatingHeart = (heartId: number) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFooterFloatingHearts((current) => current.map((heart) => heart.id === heartId
+        ? { ...footerFloatingHeartSlots[heart.slot], id: nextFooterFloatingHeartId.current++, popping: false, delay: "0ms" }
+        : heart));
+      return;
+    }
+    setFooterFloatingHearts((current) => current.map((heart) => heart.id === heartId && !heart.popping ? { ...heart, popping: true } : heart));
+  };
 
   const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
@@ -277,8 +331,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main tabIndex={-1}>{children}</main>
       <footer className="site-footer" ref={footerRef}>
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
-        <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} aria-hidden="true">
-          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-bottom": slot.bottom, "--heart-delay": slot.delay, "--heart-duration": slot.duration, "--heart-drift": slot.drift, "--heart-mid-drift": slot.midDrift, "--heart-rise": slot.rise, "--heart-mid-rise": slot.midRise, "--heart-late-rise": slot.lateRise, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
+        <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive heart decorations">
+          <div className="footer-static-heart-layer">
+            {footerStaticHeartSlots.map((slot, index) => <button key={index} type="button" className={`footer-static-heart${index >= 8 ? " footer-static-heart--base" : ""}`} aria-label="Tap for a heart animation" tabIndex={footerHeartsActive ? 0 : -1} style={{ "--heart-x": slot.x, "--heart-y": slot.y, "--heart-size": slot.size } as CSSProperties} onClick={pulseStaticFooterHeart}>♥</button>)}
+          </div>
+          <div className="footer-floating-heart-layer">
+            {footerFloatingHearts.map((heart) => <button key={heart.id} type="button" className={`footer-floating-heart${heart.popping ? " is-popping" : ""}`} aria-label="Pop floating heart" tabIndex={footerHeartsActive ? 0 : -1} style={{ "--heart-x": heart.x, "--heart-bottom": heart.bottom, "--heart-delay": heart.delay, "--heart-duration": heart.duration, "--heart-drift": heart.drift, "--heart-mid-drift": heart.midDrift, "--heart-rise": heart.rise, "--heart-mid-rise": heart.midRise, "--heart-late-rise": heart.lateRise, "--heart-size": heart.size } as CSSProperties} onClick={() => popFooterFloatingHeart(heart.id)} onAnimationEnd={(event) => { if (event.target === event.currentTarget) restartFooterFloatingHeart(heart.id); }}>
+              ♥
+              {heart.popping && <span className="footer-heart-burst" aria-hidden="true">{footerHeartBurstDirections.map((particle, index) => <i key={index} style={{ "--burst-x": `${particle.x}px`, "--burst-y": `${particle.y}px`, "--burst-rotate": `${particle.rotate}deg`, "--burst-delay": `${index * 18}ms` } as CSSProperties}>♥</i>)}</span>}
+            </button>)}
+          </div>
         </div>
       </footer>
     </div>
