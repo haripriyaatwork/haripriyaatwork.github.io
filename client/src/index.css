@@ -550,3 +550,20 @@ body{font-size:16px}
 .footer-heart-rise i{position:absolute;left:var(--heart-x);bottom:0;color:var(--pink);font:normal var(--heart-size)/1 Arial,sans-serif;text-shadow:0 0 6px rgba(var(--pink-rgb),.72),0 0 15px rgba(var(--pink-rgb),.32);opacity:0;will-change:transform,opacity}
 .footer-heart-rise.is-active i{animation:footer-heart-bubble var(--heart-duration) cubic-bezier(.2,.65,.25,1) var(--heart-delay) both}
 @keyframes footer-heart-bubble{0%{opacity:0;transform:translate3d(0,12px,0) scale(.42)}16%{opacity:.78}68%{opacity:.55}100%{opacity:0;transform:translate3d(var(--heart-drift),-138px,0) scale(.08)}}
+
+
+/* Visible footer heart border inspired by the reference's full-width floral edge. */
+.site-footer{padding-bottom:104px}
+.footer-heart-rise{inset:auto 0 0;height:92px;overflow:hidden}
+.footer-heart-rise::before{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--pink-rgb),.55),transparent)}
+.footer-heart-rise i{bottom:var(--heart-bottom);font-size:clamp(24px,var(--heart-size),42px);opacity:.82;-webkit-text-stroke:1px rgba(255,255,255,.22);filter:drop-shadow(0 0 7px rgba(var(--pink-rgb),.42))}
+.footer-heart-rise.is-active i{animation:footer-heart-row-pop 650ms var(--ease) var(--heart-delay) both}
+@keyframes footer-heart-row-pop{0%{opacity:0;transform:translateY(26px) scale(.38)}64%{opacity:1;transform:translateY(-7px) scale(1.16)}100%{opacity:.84;transform:translateY(0) scale(1)}}
+@media(max-width:800px){.site-footer{padding:30px 22px 84px}.footer-heart-rise{height:72px}.footer-heart-rise i:nth-child(even){display:none}.footer-heart-rise i{font-size:clamp(23px,var(--heart-size),38px)}}
+
+/* Translucent soap-bubble hearts released by vertical trackpad or mouse-wheel gestures. */
+.scroll-heart-bubble{position:fixed;z-index:110;display:grid;place-items:center;width:var(--bubble-size);height:var(--bubble-size);border:1px solid rgba(255,255,255,.72);border-radius:50%;pointer-events:none;color:var(--pink);background:radial-gradient(circle at 29% 23%,rgba(255,255,255,.92) 0 6%,rgba(255,255,255,.34) 8%,rgba(var(--pink-rgb),.2) 40%,rgba(var(--pink-rgb),.08) 72%,rgba(255,255,255,.2) 100%);box-shadow:inset 0 0 9px rgba(255,255,255,.45),0 0 14px rgba(var(--pink-rgb),.3);backdrop-filter:blur(1px);opacity:0;animation:scroll-heart-bubble-rise var(--bubble-duration) cubic-bezier(.2,.65,.25,1) var(--bubble-delay) both;will-change:transform,opacity}
+.scroll-heart-bubble::before{content:"";position:absolute;top:16%;left:20%;width:24%;height:16%;border-radius:50%;background:rgba(255,255,255,.88);filter:blur(1px);transform:rotate(-34deg)}
+.scroll-heart-bubble>span{font:700 calc(var(--bubble-size)*.48)/1 Arial,sans-serif;color:var(--pink);text-shadow:0 0 7px rgba(255,255,255,.92),0 0 14px rgba(var(--pink-rgb),.62)}
+@keyframes scroll-heart-bubble-rise{0%{opacity:0;transform:translate3d(0,15px,0) scale(.58)}14%{opacity:.96}76%{opacity:.78}100%{opacity:0;transform:translate3d(var(--bubble-drift),var(--bubble-rise),0) scale(.12)}}
+@media(prefers-reduced-motion:reduce){.scroll-heart-bubble{display:none}.footer-heart-rise.is-active i{animation:none;opacity:.82}}
