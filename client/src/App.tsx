@@ -38,13 +38,14 @@ const palettes = [
 type IntroStage = "loading" | "palette" | "transition" | "complete";
 
 type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
-type ScrollHeartBubble = { id: number; x: number; y: number; size: number; rise: number; drift: number; delay: number; duration: number };
 
-const footerHeartSlots = Array.from({ length: 20 }, (_, index) => ({
-  x: `${((index + 0.5) / 20) * 100}%`,
-  delay: `${(index % 8) * 42}ms`,
-  bottom: `${5 + (index % 4) * 6}px`,
-  size: `${27 + (index % 4) * 5}px`,
+const footerHeartSlots = Array.from({ length: 24 }, (_, index) => ({
+  x: `${((index + 0.5) / 24) * 100}%`,
+  delay: `${index * 145}ms`,
+  duration: `${4200 + (index % 5) * 280}ms`,
+  drift: `${((index % 5) - 2) * 9}px`,
+  rise: `${76 + (index % 4) * 14}px`,
+  size: `${30 + (index % 4) * 3}px`,
 }));
 
 export function EmptyState({ label = "CONTENT TO BE PROVIDED", detail = "This space is designed and ready for the real material." }: { label?: string; detail?: string }) {
@@ -150,13 +151,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [paletteId, setPaletteId] = useState("pink");
   const [revealStyle, setRevealStyle] = useState<CSSProperties>({});
   const [navigationHearts, setNavigationHearts] = useState<NavigationHeart[]>([]);
-  const [gestureBubbles, setGestureBubbles] = useState<ScrollHeartBubble[]>([]);
   const [footerHeartsActive, setFooterHeartsActive] = useState(false);
   const footerRef = useRef<HTMLElement | null>(null);
   const lastPointerPosition = useRef<{ x: number; y: number } | null>(null);
   const pointerDirection = useRef({ x: 0, y: -1 });
   const navigationHeartId = useRef(0);
-  const gestureBubbleId = useRef(0);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIntroStage("palette"), 950);
@@ -199,30 +198,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
     observer.observe(footer);
     return () => observer.disconnect();
   }, [location]);
-
-  useEffect(() => {
-    if (introStage !== "complete") return;
-    let lastGestureAt = 0;
-    const handleScrollGesture = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) < 4 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const now = performance.now();
-      if (now - lastGestureAt < 620) return;
-      lastGestureAt = now;
-      const bubbles = Array.from({ length: 8 }, (_, index) => ({
-        id: gestureBubbleId.current++,
-        x: Math.random() * Math.max(1, window.innerWidth - 44),
-        y: window.innerHeight - 12 + Math.random() * 20,
-        size: 23 + Math.random() * 19,
-        rise: 150 + Math.random() * 130,
-        drift: Math.round((Math.random() - 0.5) * 90),
-        delay: index * 42,
-        duration: 2100 + Math.round(Math.random() * 750),
-      }));
-      setGestureBubbles((current) => [...current, ...bubbles].slice(-40));
-    };
-    window.addEventListener("wheel", handleScrollGesture, { passive: true });
-    return () => window.removeEventListener("wheel", handleScrollGesture);
-  }, [introStage]);
 
   const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
@@ -295,15 +270,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main tabIndex={-1}>{children}</main>
       <footer className="site-footer" ref={footerRef}>
         <div className={`footer-heart-rise${footerHeartsActive ? " is-active" : ""}`} aria-hidden="true">
-          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-delay": slot.delay, "--heart-bottom": slot.bottom, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
+          {footerHeartSlots.map((slot, index) => <i key={index} style={{ "--heart-x": slot.x, "--heart-delay": slot.delay, "--heart-duration": slot.duration, "--heart-drift": slot.drift, "--heart-rise": slot.rise, "--heart-size": slot.size } as CSSProperties}>♥</i>)}
         </div>
-        <div><span className="eyebrow">Haripriya Mishra</span><p>Communicator · Writer · Researcher · Strategist · Creator</p></div>
-        <div className="footer-nav">{navItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</div>
-        <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra</small></div>
+        <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
       </footer>
     </div>
     {navigationHearts.map((heart) => <span key={heart.id} className="nav-heart-burst" aria-hidden="true" style={{ left: heart.x, top: heart.y, "--heart-dx": `${heart.dx}px`, "--heart-dy": `${heart.dy}px`, "--heart-delay": `${heart.delay}ms`, "--heart-rotation": `${heart.rotation}deg` } as CSSProperties} onAnimationEnd={() => setNavigationHearts((current) => current.filter((item) => item.id !== heart.id))}>♥</span>)}
-    {gestureBubbles.map((bubble) => <span key={bubble.id} className="scroll-heart-bubble" aria-hidden="true" style={{ left: bubble.x, top: bubble.y, "--bubble-size": `${bubble.size}px`, "--bubble-rise": `-${bubble.rise}px`, "--bubble-drift": `${bubble.drift}px`, "--bubble-delay": `${bubble.delay}ms`, "--bubble-duration": `${bubble.duration}ms` } as CSSProperties} onAnimationEnd={() => setGestureBubbles((current) => current.filter((item) => item.id !== bubble.id))}><span>♥</span></span>)}
     {introStage === "loading" && <div className="site-loader" role="status" aria-label="Loading portfolio"><div className="loader-heart">♥</div><span>HARIPRIYA AT WORK</span></div>}
     {introStage === "palette" && <PalettePicker onChoose={choosePalette} />}
     {introStage === "transition" && <PaletteTransition style={revealStyle} onComplete={() => setIntroStage("complete")} />}

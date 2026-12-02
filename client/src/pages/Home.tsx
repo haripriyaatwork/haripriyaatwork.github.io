@@ -98,13 +98,6 @@ export default function Home() {
           <Link href="/results" className="archive-teaser"><span>PROOF</span><strong>The numbers part, eventually</strong><ArrowDownRight size={19} /></Link>
         </div>
       </section>
-
-      <section className="home-quote">
-        <div className="container">
-          <span className="signal-cross">+</span>
-          <p>“The portfolio is not the product.<br /><em>The person behind the portfolio is.</em>”</p>
-        </div>
-      </section>
     </>
   );
 }
