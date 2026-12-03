@@ -35,6 +35,9 @@ const palettes = [
   { id: "blue", label: "Blue / Purple", color: "#7c73e6", deep: "#322d72", rgb: "124,115,230", deepRgb: "50,45,114" },
 ];
 
+const footerHeartScales = [1.34, 1.27, 1.20, 1.14, 1.08, 1.02, .96, .90, .84, .78, .72, .66, .60, .54];
+const footerHeartPath = "M50 60C44 53 3 34 3 14C3 4 16 0 25 0c11 0 20 7 25 16C55 7 64 0 75 0c9 0 22 4 22 14 0 20-41 39-47 46Z";
+
 type IntroStage = "loading" | "palette" | "transition" | "complete";
 
 type NavigationHeart = { id: number; x: number; y: number; dx: number; dy: number; delay: number; rotation: number };
@@ -236,10 +239,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const pulseStaticFooterHeart = (event: MouseEvent<HTMLButtonElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     event.currentTarget.animate([
-      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(1)", filter: "brightness(1)" },
-      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(1.12) rotate(-4deg)", filter: "brightness(1.35)" },
-      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(.98) rotate(3deg)", filter: "brightness(1.2)" },
-      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(1)", filter: "brightness(1)" },
+      { transform: "scale(1)", filter: "brightness(1)" },
+      { transform: "scale(1.06) rotate(-2deg)", filter: "brightness(1.28)" },
+      { transform: "scale(.99) rotate(1deg)", filter: "brightness(1.12)" },
+      { transform: "scale(1)", filter: "brightness(1)" },
     ], { duration: 620, easing: "cubic-bezier(.2,.8,.25,1)" });
   };
 
@@ -333,7 +336,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
         <div className={`footer-heart-rise footer-layered-heart-stage${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive layered heart animation">
           <button type="button" className="footer-layered-heart" aria-label="Touch layered heart" tabIndex={footerHeartsActive ? 0 : -1} onClick={pulseStaticFooterHeart}>
-            {Array.from({ length: 14 }, (_, index) => <span key={index} className="footer-layered-heart__layer" aria-hidden="true">♥</span>)}
+            <svg className="footer-layered-heart__art" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+              {footerHeartScales.map((scale, index) => <g key={scale} className="footer-layered-heart__vector-layer" style={{ transform: `translate(50px 30px) scale(${scale}) translate(-50px -30px)`, transformOrigin: "50px 30px" }}><path d={footerHeartPath} /></g>)}
+            </svg>
           </button>
         </div>
       </footer>

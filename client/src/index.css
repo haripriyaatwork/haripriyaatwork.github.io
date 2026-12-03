@@ -553,7 +553,7 @@ body{font-size:16px}
   flex-direction: column;
   align-items: stretch;
   overflow: hidden;
-  background: color-mix(in srgb, var(--pink), black 58%);
+  background: color-mix(in srgb, var(--pink), black 42%);
 }
 .site-footer > div:not(.footer-heart-rise) { position: relative; z-index: 2; }
 .footer-meta {
@@ -695,26 +695,28 @@ body{font-size:16px}
 body { font-family: "Lora", Georgia, serif; }
 button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta small { font-family: "DM Sans", sans-serif; }
 
-/* Approved footer: one heart, fourteen palette-derived layers, with the darkest shade filling the field. */
+/* Approved footer: exact vector heart geometry with fourteen palette-derived layers. */
 .footer-layered-heart-stage{display:grid;place-items:center;pointer-events:none}
-.footer-layered-heart{position:relative;width:min(100vw,980px);height:100%;padding:0;border:0;background:transparent;color:var(--pink);pointer-events:auto;cursor:pointer;font-size:min(100vw,980px);--heart-scale-x:1.55;transform:scaleX(var(--heart-scale-x));isolation:isolate}
-.footer-layered-heart span{position:absolute;inset:0;display:grid;place-items:center;font:normal 100%/1 Arial,sans-serif;transform-origin:center;will-change:transform,filter;opacity:1;animation:layered-heart-live 4.8s cubic-bezier(.42,0,.58,1) infinite}
-.footer-layered-heart__layer:nth-child(1){font-size:134%;color:color-mix(in srgb,var(--pink),white 82%);animation-delay:-.05s}
-.footer-layered-heart__layer:nth-child(2){font-size:127%;color:color-mix(in srgb,var(--pink),white 72%);animation-delay:-.38s}
-.footer-layered-heart__layer:nth-child(3){font-size:120%;color:color-mix(in srgb,var(--pink),white 62%);animation-delay:-.71s}
-.footer-layered-heart__layer:nth-child(4){font-size:114%;color:color-mix(in srgb,var(--pink),white 53%);animation-delay:-1.04s}
-.footer-layered-heart__layer:nth-child(5){font-size:108%;color:color-mix(in srgb,var(--pink),white 44%);animation-delay:-1.37s}
-.footer-layered-heart__layer:nth-child(6){font-size:102%;color:color-mix(in srgb,var(--pink),white 35%);animation-delay:-1.70s}
-.footer-layered-heart__layer:nth-child(7){font-size:96%;color:color-mix(in srgb,var(--pink),white 27%);animation-delay:-2.03s}
-.footer-layered-heart__layer:nth-child(8){font-size:90%;color:color-mix(in srgb,var(--pink),white 20%);animation-delay:-2.36s}
-.footer-layered-heart__layer:nth-child(9){font-size:84%;color:color-mix(in srgb,var(--pink),white 14%);animation-delay:-2.69s}
-.footer-layered-heart__layer:nth-child(10){font-size:78%;color:color-mix(in srgb,var(--pink),white 9%);animation-delay:-3.02s}
-.footer-layered-heart__layer:nth-child(11){font-size:72%;color:var(--pink);animation-delay:-3.35s}
-.footer-layered-heart__layer:nth-child(12){font-size:66%;color:color-mix(in srgb,var(--pink),black 12%);animation-delay:-3.68s}
-.footer-layered-heart__layer:nth-child(13){font-size:60%;color:color-mix(in srgb,var(--pink),black 25%);animation-delay:-4.01s}
-.footer-layered-heart__layer:nth-child(14){font-size:54%;color:color-mix(in srgb,var(--pink),black 42%);animation-delay:-4.34s}
-.footer-layered-heart:hover .footer-layered-heart__layer,.footer-layered-heart:focus-visible .footer-layered-heart__layer{filter:brightness(1.12) blur(.25px)}
+.footer-layered-heart{position:relative;width:100%;height:100%;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;transform:none;isolation:isolate}
+.footer-layered-heart__art{position:absolute;inset:-22% -12%;width:124%;height:144%;overflow:visible;will-change:transform,filter}
+.footer-layered-heart__vector-layer{will-change:transform,filter;animation:layered-heart-live 4.8s cubic-bezier(.42,0,.58,1) infinite;transform-box:fill-box}
+.footer-layered-heart__vector-layer path{vector-effect:non-scaling-stroke;stroke:color-mix(in srgb,var(--pink),white 8%);stroke-width:.12}
+.footer-layered-heart__vector-layer:nth-child(1) path{fill:color-mix(in srgb,var(--pink),white 82%);animation-delay:-.05s}
+.footer-layered-heart__vector-layer:nth-child(2) path{fill:color-mix(in srgb,var(--pink),white 72%);animation-delay:-.38s}
+.footer-layered-heart__vector-layer:nth-child(3) path{fill:color-mix(in srgb,var(--pink),white 62%);animation-delay:-.71s}
+.footer-layered-heart__vector-layer:nth-child(4) path{fill:color-mix(in srgb,var(--pink),white 53%);animation-delay:-1.04s}
+.footer-layered-heart__vector-layer:nth-child(5) path{fill:color-mix(in srgb,var(--pink),white 44%);animation-delay:-1.37s}
+.footer-layered-heart__vector-layer:nth-child(6) path{fill:color-mix(in srgb,var(--pink),white 35%);animation-delay:-1.70s}
+.footer-layered-heart__vector-layer:nth-child(7) path{fill:color-mix(in srgb,var(--pink),white 27%);animation-delay:-2.03s}
+.footer-layered-heart__vector-layer:nth-child(8) path{fill:color-mix(in srgb,var(--pink),white 20%);animation-delay:-2.36s}
+.footer-layered-heart__vector-layer:nth-child(9) path{fill:color-mix(in srgb,var(--pink),white 14%);animation-delay:-2.69s}
+.footer-layered-heart__vector-layer:nth-child(10) path{fill:color-mix(in srgb,var(--pink),white 9%);animation-delay:-3.02s}
+.footer-layered-heart__vector-layer:nth-child(11) path{fill:var(--pink);animation-delay:-3.35s}
+.footer-layered-heart__vector-layer:nth-child(12) path{fill:color-mix(in srgb,var(--pink),black 12%);animation-delay:-3.68s}
+.footer-layered-heart__vector-layer:nth-child(13) path{fill:color-mix(in srgb,var(--pink),black 25%);animation-delay:-4.01s}
+.footer-layered-heart__vector-layer:nth-child(14) path{fill:color-mix(in srgb,var(--pink),black 42%);animation-delay:-4.34s}
+.footer-layered-heart:hover .footer-layered-heart__vector-layer path,.footer-layered-heart:focus-visible .footer-layered-heart__vector-layer path{filter:brightness(1.12) blur(.25px)}
 .footer-layered-heart:focus-visible{outline:2px solid var(--pink);outline-offset:8px;border-radius:50%}
 @keyframes layered-heart-live{0%,100%{transform:scale(.985);filter:blur(0)}50%{transform:scale(1.025);filter:blur(.55px)}}
-@media(max-width:800px){.footer-layered-heart{width:120vw;height:100%;font-size:120vw;--heart-scale-x:1.35}}
-@media(prefers-reduced-motion:reduce){.footer-layered-heart span{animation:none;filter:none}.footer-layered-heart{transform:scaleX(var(--heart-scale-x))}}
+@media(max-width:800px){.footer-layered-heart__art{inset:-28% -16%;width:132%;height:156%}}
+@media(prefers-reduced-motion:reduce){.footer-layered-heart__vector-layer{animation:none;filter:none}}
