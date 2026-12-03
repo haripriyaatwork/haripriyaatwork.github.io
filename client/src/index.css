@@ -712,10 +712,10 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .footer-layered-heart{font-size:min(52vw,360px)}
 @media(max-width:800px){.footer-layered-heart{font-size:min(72vw,280px)}}
 
-/* One oversized layered heart fills the footer as a single animated background. */
+/* One oversized layered heart fills the entire footer as a continuous animated background. */
 .footer-layered-heart-stage{display:grid;place-items:center;pointer-events:none}
-.footer-layered-heart-stage .footer-layered-heart{width:min(92vw,620px);height:min(92vw,620px);font-size:min(92vw,620px);pointer-events:auto}
+.footer-layered-heart-stage .footer-layered-heart{width:100vw;height:125%;font-size:max(100vw,520px);pointer-events:auto;transform:scaleX(1.55)}
 .footer-layered-heart-stage .footer-layered-heart__outer{animation-delay:0s}
 .footer-layered-heart-stage .footer-layered-heart__middle{animation-delay:-1.1s}
 .footer-layered-heart-stage .footer-layered-heart__inner{animation-delay:-2.15s}
-@media(max-width:800px){.footer-layered-heart-stage .footer-layered-heart{width:min(122vw,470px);height:min(122vw,470px);font-size:min(122vw,470px)}}
+@media(max-width:800px){.footer-layered-heart-stage .footer-layered-heart{width:120vw;height:145%;font-size:120vw;transform:scaleX(1.35)}}
