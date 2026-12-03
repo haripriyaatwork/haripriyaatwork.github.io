@@ -236,10 +236,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const pulseStaticFooterHeart = (event: MouseEvent<HTMLButtonElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     event.currentTarget.animate([
-      { transform: "translate(-50%, -50%) scale(1)", filter: "brightness(1)" },
-      { transform: "translate(-50%, -50%) scale(1.42) rotate(-12deg)", filter: "brightness(1.35)" },
-      { transform: "translate(-50%, -50%) scale(.9) rotate(8deg)", filter: "brightness(1.2)" },
-      { transform: "translate(-50%, -50%) scale(1)", filter: "brightness(1)" },
+      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(1)", filter: "brightness(1)" },
+      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(1.12) rotate(-4deg)", filter: "brightness(1.35)" },
+      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(.98) rotate(3deg)", filter: "brightness(1.2)" },
+      { transform: "scaleX(var(--heart-scale-x, 1.55)) scale(1)", filter: "brightness(1)" },
     ], { duration: 620, easing: "cubic-bezier(.2,.8,.25,1)" });
   };
 
