@@ -722,7 +722,7 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 @media(prefers-reduced-motion:reduce){.footer-layered-heart__vector-layer path{animation:none;filter:none}}
 
 /* The live effect stays calm: all layers breathe together with no continuous blur. */
-.footer-layered-heart__vector-layer path{animation:layered-heart-gentle 8.8s ease-in-out infinite!important;animation-delay:0s!important;filter:none}
+.footer-layered-heart__vector-layer path{animation:layered-heart-gentle 18s ease-in-out infinite!important;animation-delay:0s!important;filter:none}
 .footer-layered-heart:hover .footer-layered-heart__vector-layer path,.footer-layered-heart:focus-visible .footer-layered-heart__vector-layer path{filter:brightness(1.04)}
-@keyframes layered-heart-gentle{0%,100%{transform:scale(.997);filter:none}50%{transform:scale(1.008);filter:none}}
+@keyframes layered-heart-gentle{0%,100%{transform:scale(.999);filter:none}50%{transform:scale(1.003);filter:none}}
 @media(prefers-reduced-motion:reduce){.footer-layered-heart__vector-layer path{animation:none!important;filter:none!important}}
