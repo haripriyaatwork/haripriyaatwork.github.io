@@ -699,8 +699,8 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .footer-layered-heart-stage{display:grid;place-items:center;pointer-events:none}
 .footer-layered-heart{position:relative;width:100%;height:100%;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;transform:none;isolation:isolate}
 .footer-layered-heart__art{position:absolute;inset:-22% -12%;width:124%;height:144%;overflow:visible;will-change:transform,filter}
-.footer-layered-heart__vector-layer{will-change:transform,filter;animation:layered-heart-live 4.8s cubic-bezier(.42,0,.58,1) infinite;transform-box:fill-box}
-.footer-layered-heart__vector-layer path{vector-effect:non-scaling-stroke;stroke:color-mix(in srgb,var(--pink),white 8%);stroke-width:.12}
+.footer-layered-heart__vector-layer{will-change:transform,filter}
+.footer-layered-heart__vector-layer path{vector-effect:non-scaling-stroke;stroke:color-mix(in srgb,var(--pink),white 8%);stroke-width:.12;transform-box:fill-box;transform-origin:center;animation:layered-heart-live 4.8s cubic-bezier(.42,0,.58,1) infinite}
 .footer-layered-heart__vector-layer:nth-child(1) path{fill:color-mix(in srgb,var(--pink),white 82%);animation-delay:-.05s}
 .footer-layered-heart__vector-layer:nth-child(2) path{fill:color-mix(in srgb,var(--pink),white 72%);animation-delay:-.38s}
 .footer-layered-heart__vector-layer:nth-child(3) path{fill:color-mix(in srgb,var(--pink),white 62%);animation-delay:-.71s}
@@ -719,4 +719,4 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .footer-layered-heart:focus-visible{outline:2px solid var(--pink);outline-offset:8px;border-radius:50%}
 @keyframes layered-heart-live{0%,100%{transform:scale(.985);filter:blur(0)}50%{transform:scale(1.025);filter:blur(.55px)}}
 @media(max-width:800px){.footer-layered-heart__art{inset:-28% -16%;width:132%;height:156%}}
-@media(prefers-reduced-motion:reduce){.footer-layered-heart__vector-layer{animation:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.footer-layered-heart__vector-layer path{animation:none;filter:none}}

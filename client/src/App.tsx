@@ -337,7 +337,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className={`footer-heart-rise footer-layered-heart-stage${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive layered heart animation">
           <button type="button" className="footer-layered-heart" aria-label="Touch layered heart" tabIndex={footerHeartsActive ? 0 : -1} onClick={pulseStaticFooterHeart}>
             <svg className="footer-layered-heart__art" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-              {footerHeartScales.map((scale, index) => <g key={scale} className="footer-layered-heart__vector-layer" style={{ transform: `translate(50px 30px) scale(${scale}) translate(-50px -30px)`, transformOrigin: "50px 30px" }}><path d={footerHeartPath} /></g>)}
+              {footerHeartScales.map((scale) => <g key={scale} className="footer-layered-heart__vector-layer" transform={`translate(50 30) scale(${scale}) translate(-50 -30)`}><path d={footerHeartPath} /></g>)}
             </svg>
           </button>
         </div>
