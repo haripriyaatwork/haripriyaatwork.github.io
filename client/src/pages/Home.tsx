@@ -11,18 +11,8 @@ const identities = [
   { label: "STRATEGIST", orbit: "circle-label-strategist", href: "/work#strategy" },
 ];
 
-const skills = [
-  { category: "STRATEGY", items: ["Communication Strategy", "Brand Strategy", "Content Strategy", "Campaign Strategy", "Brand Positioning"] },
-  { category: "WRITING", items: ["Social Media Writing", "Copywriting", "Journalism", "Script Writing", "Website Copy", "SEO", "LinkedIn", "X Tweets Writing", "Reddit Writing", "Long-form Writing", "Poetry"] },
-  { category: "CREATIVE", items: ["Graphic Design", "Video Editing", "Presentation Design", "Content Creation"] },
-  { category: "DIGITAL", items: ["Social Media Management", "Digital Marketing", "Performance Marketing", "Community Management"] },
-  { category: "PEOPLE", items: ["Client Management", "Account Handling", "Team Coordination", "Creative Coordination"] },
-  { category: "OTHERS", items: ["Anchoring", "Vox Pops", "Interviews"] },
-];
-
 export default function Home() {
   const [identity, setIdentity] = useState(identities[0].label);
-  const [selectedSkillCategory, setSelectedSkillCategory] = useState<string | null>(null);
 
   return (
     <>
@@ -58,6 +48,7 @@ export default function Home() {
 
       <section className="spectrum-band">
         <div className="container">
+          <div className="spectrum-glass-card">
           <div className="section-heading">
             <div>
               <span className="eyebrow" data-section-number="01">The spectrum</span>
@@ -65,21 +56,7 @@ export default function Home() {
             </div>
             <p>In communication, there isn’t much I don’t want to do.</p>
           </div>
-          <div className="skill-tabs" role="group" aria-label="Filter interests by category">
-            <button type="button" className={selectedSkillCategory === null ? "skill-tab active" : "skill-tab"} aria-pressed={selectedSkillCategory === null} onClick={() => setSelectedSkillCategory(null)}>ALL</button>
-            {skills.map(({ category }) => (
-              <button type="button" className={selectedSkillCategory === category ? "skill-tab active" : "skill-tab"} aria-pressed={selectedSkillCategory === category} onClick={() => setSelectedSkillCategory(category)} key={category}>{category}</button>
-            ))}
-          </div>
-          <div className={selectedSkillCategory ? "skill-directory skill-directory-filtered" : "skill-directory"} aria-label="Areas of expertise">
-            {skills.filter(({ category }) => selectedSkillCategory === null || selectedSkillCategory === category).map(({ category, items }) => (
-              <article className="skill-group" key={category}>
-                <h3>{category}</h3>
-                <ul>
-                  {items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </article>
-            ))}
+          <Link href="/work" className="text-link">Explore the work archive <ArrowUpRight size={15} /></Link>
           </div>
         </div>
       </section>

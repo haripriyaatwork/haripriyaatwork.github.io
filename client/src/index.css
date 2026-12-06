@@ -786,3 +786,15 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .who-card,.strategy-entry,.strategy-card{color:var(--foreground)}
 .who-card-content,.strategy-card-detail{border-top-color:rgba(var(--pink-rgb),.3)!important}
 .palette-picker-card{background:transparent!important;box-shadow:none!important;backdrop-filter:none}
+
+
+/* Homepage spectrum: one focused accent-tinted glass card instead of a full-width solid band and category wall. */
+.spectrum-band{background:transparent;color:var(--foreground);padding:90px 0}
+.spectrum-band .spectrum-glass-card{padding:clamp(28px,5vw,70px);border:1px solid rgba(var(--pink-rgb),.55);border-radius:34px;background:linear-gradient(135deg,rgba(var(--pink-rgb),.22),rgba(var(--deep-rgb),.1) 52%,rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 70px rgba(0,0,0,.24),0 0 38px rgba(var(--pink-rgb),.08);backdrop-filter:blur(16px)}
+.spectrum-band .section-heading{border:0;padding:0;display:flex;gap:36px}
+.spectrum-band .section-heading h2{color:var(--foreground)}
+.spectrum-band .section-heading p{color:var(--muted)}
+.spectrum-band .eyebrow{color:var(--pink)}
+.spectrum-band .text-link{margin-top:34px;color:var(--pink);border-bottom:0;padding:10px 15px;border:1px solid rgba(var(--pink-rgb),.55);border-radius:999px;background:rgba(var(--pink-rgb),.07)}
+.spectrum-band .text-link:hover{background:rgba(var(--pink-rgb),.18);color:var(--foreground)}
+@media(max-width:800px){.spectrum-band{padding:65px 0}.spectrum-band .section-heading{display:block}.spectrum-band .section-heading p{margin-top:24px}.spectrum-band .spectrum-glass-card{border-radius:26px;padding:28px 24px}}
