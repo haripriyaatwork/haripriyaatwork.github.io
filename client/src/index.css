@@ -857,3 +857,7 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .results-page h1,.results-page h2,.results-page h3,.results-page p,.results-page strong,.results-page span,.results-page a{overflow-wrap:normal;word-break:normal}
 .results-page .page-intro h1,.results-page .section-heading h2,.results-page .metric-card strong,.results-page .campaign-results-card h3,.results-page .client-proof-section h2,.results-page .verified-post strong,.results-page .metric-story h2{white-space:normal;overflow-wrap:normal;word-break:normal}
 .results-page .campaign-results-card,.results-page .client-proof-section,.results-page .client-proof-stats>div,.results-page .verified-post{min-width:0}
+
+
+/* Who I Am readability: expanded card writing stays white against the dark glass surface. */
+.who-page .who-card-content,.who-page .who-card-content .story-paragraph,.who-page .who-card-content .story-paragraph strong,.who-page .who-card-content .story-paragraph blockquote{color:#fff!important}
