@@ -17,7 +17,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 
 export const navItems = [
-  { href: "/", label: "Home", group: "explore" },
   { href: "/who-i-am", label: "Who I am", group: "explore" },
   { href: "/work", label: "Work", group: "explore" },
   { href: "/thinking", label: "Thinking", group: "explore" },
@@ -187,6 +186,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [revealStyle, setRevealStyle] = useState<CSSProperties>({});
   const [navigationHearts, setNavigationHearts] = useState<NavigationHeart[]>([]);
   const [footerHeartsActive, setFooterHeartsActive] = useState(false);
+  const [capsuleHidden, setCapsuleHidden] = useState(false);
   const [footerFloatingHearts, setFooterFloatingHearts] = useState<FooterFloatingHeart[]>(() => footerFloatingHeartSlots.map((slot) => ({ ...slot, id: slot.slot, popping: false })));
   const footerRef = useRef<HTMLElement | null>(null);
   const lastPointerPosition = useRef<{ x: number; y: number } | null>(null);
@@ -235,6 +235,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
     observer.observe(footer);
     return () => observer.disconnect();
   }, [location]);
+
+  useEffect(() => {
+    const handleScroll = () => setCapsuleHidden(window.scrollY > 36);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const pulseStaticFooterHeart = (event: MouseEvent<HTMLButtonElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -319,7 +326,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return <div className="site-shell">
     <HeartCursor pickerOpen={introStage === "palette"} />
     <div className={siteContentClass} aria-hidden={introActive} inert={introActive || undefined}>
-      <header className="site-header">
+      <header className={`site-header${capsuleHidden ? " is-capsule-hidden" : ""}`}>
         <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}><span>HARIPRIYA<br /><b>MISHRA</b></span></Link>
         <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
