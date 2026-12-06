@@ -827,3 +827,16 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 
 /* Welcome picker exception: keep the colour-selection canvas completely open, with no card outline. */
 .palette-picker-card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none}
+
+
+/* Readability safeguards: keep long card copy inside its rounded surface. */
+.site-shell article,.site-shell section,.site-shell .spectrum-interest-capsule,.site-shell .button{min-width:0}
+.site-shell article h1,.site-shell article h2,.site-shell article h3,.site-shell article p,.site-shell article strong,.site-shell article span,.site-shell article a,.site-shell section h1,.site-shell section h2,.site-shell section h3,.site-shell section p{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.site-shell .button{display:inline-flex;max-width:100%;min-height:40px;white-space:normal;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.site-shell .button svg{flex:0 0 auto}
+
+/* Resume actions: filled accent capsules with dark, readable labels above the heart pointer. */
+.resume-page .resume-download-top,.resume-page .resume-download .button{position:relative;z-index:110;background:var(--pink)!important;border:1px solid var(--pink)!important;border-radius:999px;color:#130b0e!important;box-shadow:0 8px 22px rgba(var(--pink-rgb),.18)}
+.resume-page .resume-download-top:hover,.resume-page .resume-download .button:hover{background:color-mix(in srgb,var(--pink),white 12%)!important;border-color:color-mix(in srgb,var(--pink),white 12%)!important;color:#130b0e!important}
+.resume-page .resume-download-top:focus-visible,.resume-page .resume-download .button:focus-visible{outline:2px solid var(--foreground);outline-offset:4px}
+@media(max-width:800px){.resume-page .resume-download-top,.resume-page .resume-download .button{width:100%;justify-content:center;padding:12px 16px}}
