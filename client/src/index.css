@@ -823,3 +823,7 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .industries-page .industry-tile.is-open .industry-brand-area{opacity:0;transform:scale(.78)}
 @media(max-width:900px){.industries-page .industry-tile{width:136px}}
 @media(max-width:560px){.industries-page .industry-tile{width:min(38vw,140px)}}
+
+
+/* Welcome picker exception: keep the colour-selection canvas completely open, with no card outline. */
+.palette-picker-card{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none}
