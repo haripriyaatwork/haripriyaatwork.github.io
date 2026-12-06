@@ -851,3 +851,9 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .resume-page .experience-row::after{content:"";position:absolute;left:-24px;top:50%;width:24px;height:1px;background:rgba(var(--pink-rgb),.6)}
 .resume-page .experience-row:hover{border-color:rgba(var(--pink-rgb),.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 34px rgba(0,0,0,.2),0 0 24px rgba(var(--pink-rgb),.08)}
 @media(max-width:800px){.resume-page .experience-section{padding-left:30px}.resume-page .experience-section::before{left:8px}.resume-page .experience-row{display:block;margin:14px 0;padding:20px}.resume-page .experience-row::before{left:-28px}.resume-page .experience-row::after{left:-18px;width:18px}.resume-page .experience-row>span{display:block;margin:8px 0}.resume-page .experience-row p{margin-top:12px}}
+
+
+/* Results typography exception: preserve the page's intended editorial line breaks. */
+.results-page h1,.results-page h2,.results-page h3,.results-page p,.results-page strong,.results-page span,.results-page a{overflow-wrap:normal;word-break:normal}
+.results-page .page-intro h1,.results-page .section-heading h2,.results-page .metric-card strong,.results-page .campaign-results-card h3,.results-page .client-proof-section h2,.results-page .verified-post strong,.results-page .metric-story h2{white-space:normal;overflow-wrap:normal;word-break:normal}
+.results-page .campaign-results-card,.results-page .client-proof-section,.results-page .client-proof-stats>div,.results-page .verified-post{min-width:0}
