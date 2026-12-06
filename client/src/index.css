@@ -840,3 +840,14 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .resume-page .resume-download-top:hover,.resume-page .resume-download .button:hover{background:color-mix(in srgb,var(--pink),white 12%)!important;border-color:color-mix(in srgb,var(--pink),white 12%)!important;color:#130b0e!important}
 .resume-page .resume-download-top:focus-visible,.resume-page .resume-download .button:focus-visible{outline:2px solid var(--foreground);outline-offset:4px}
 @media(max-width:800px){.resume-page .resume-download-top,.resume-page .resume-download .button{width:100%;justify-content:center;padding:12px 16px}}
+
+
+/* Resume experience path: connect each role with a visible vertical line and milestone dots. */
+.resume-page .experience-section{position:relative;margin-top:95px;padding:28px 0 0 42px;border-top:0}
+.resume-page .experience-section::before{content:"";position:absolute;left:12px;top:58px;bottom:28px;width:2px;background:linear-gradient(var(--pink),rgba(var(--pink-rgb),.16));box-shadow:0 0 16px rgba(var(--pink-rgb),.22)}
+.resume-page .experience-section>.eyebrow{position:absolute;left:0;top:0;transform:translateY(-50%);padding:0 10px 0 0;background:var(--background);z-index:1}
+.resume-page .experience-row{position:relative;display:grid;grid-template-columns:1.2fr .7fr 1.4fr;gap:25px;margin:16px 0;padding:22px 24px;border:1px solid rgba(var(--pink-rgb),.36);border-radius:24px;background:linear-gradient(135deg,rgba(var(--pink-rgb),.1),rgba(var(--deep-rgb),.06) 55%,rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.12);align-items:start}
+.resume-page .experience-row::before{content:"";position:absolute;left:-37px;top:50%;width:12px;height:12px;border:3px solid var(--pink);border-radius:50%;background:var(--background);transform:translateY(-50%);box-shadow:0 0 0 5px var(--background),0 0 16px rgba(var(--pink-rgb),.42);z-index:2}
+.resume-page .experience-row::after{content:"";position:absolute;left:-24px;top:50%;width:24px;height:1px;background:rgba(var(--pink-rgb),.6)}
+.resume-page .experience-row:hover{border-color:rgba(var(--pink-rgb),.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 34px rgba(0,0,0,.2),0 0 24px rgba(var(--pink-rgb),.08)}
+@media(max-width:800px){.resume-page .experience-section{padding-left:30px}.resume-page .experience-section::before{left:8px}.resume-page .experience-row{display:block;margin:14px 0;padding:20px}.resume-page .experience-row::before{left:-28px}.resume-page .experience-row::after{left:-18px;width:18px}.resume-page .experience-row>span{display:block;margin:8px 0}.resume-page .experience-row p{margin-top:12px}}
