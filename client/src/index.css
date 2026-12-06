@@ -811,3 +811,15 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .spectrum-interest-capsule:hover{transform:translateX(5px);border-color:rgba(var(--pink-rgb),.82);background:linear-gradient(110deg,rgba(var(--pink-rgb),.22),rgba(255,255,255,.05));box-shadow:0 0 22px rgba(var(--pink-rgb),.1)}
 .spectrum-interest-capsule:hover svg{transform:translate(2px,-2px)}
 @media(max-width:800px){.spectrum-card-layout{grid-template-columns:1fr;gap:28px}.spectrum-interest-list{gap:8px}.spectrum-interest-capsule{grid-template-columns:1fr auto;min-height:50px}.spectrum-interest-capsule span{grid-column:1}.spectrum-interest-capsule svg{grid-column:2;grid-row:1 / span 2}}
+
+
+/* Industries exception: keep this page circular and independent from the portfolio glass-card treatment. */
+.industries-page .industry-tile{position:relative;display:grid;place-items:center;width:clamp(120px,12vw,154px);aspect-ratio:1;min-height:0;padding:14px;overflow:hidden;border:0!important;border-radius:50%!important;background:#f3ede5!important;color:#130b0e;box-shadow:none!important;backdrop-filter:none;transform:none}
+.industries-page .industry-tile:hover{transform:translateY(-3px);border-color:transparent!important;box-shadow:0 12px 28px rgba(var(--pink-rgb),.12)!important}
+.industries-page .industry-tile.is-open{background:var(--pink)!important;color:#130b0e;transform:scale(1.025)}
+.industries-page .industry-brand-area{position:absolute;inset:12%;display:grid;place-items:center;width:auto;height:auto;min-height:0;aspect-ratio:1;margin:0;padding:9px;overflow:hidden;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;transition:opacity .22s ease,transform .22s ease}
+.industries-page .industry-reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;min-height:0;padding:16%;border:0!important;border-radius:0;background:transparent;color:#130b0e;font:600 clamp(10px,1vw,13px)/1.23 "DM Sans",sans-serif;letter-spacing:.01em;text-align:center;opacity:0;transform:scale(.82);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.industries-page .industry-reveal[aria-hidden="false"]{opacity:1;transform:scale(1)}
+.industries-page .industry-tile.is-open .industry-brand-area{opacity:0;transform:scale(.78)}
+@media(max-width:900px){.industries-page .industry-tile{width:136px}}
+@media(max-width:560px){.industries-page .industry-tile{width:min(38vw,140px)}}

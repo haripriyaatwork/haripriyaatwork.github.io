@@ -30,7 +30,7 @@ export default function Industries() {
       <div className="container">
         <header className="page-intro industries-intro">
           <span className="eyebrow">THE PEOPLE & ORGANIZATIONS</span>
-          <h1>Industries <em>Wall</em></h1>
+          <h1>Industries</h1>
           <p>Tap a circle to reveal its industry.</p>
         </header>
 
