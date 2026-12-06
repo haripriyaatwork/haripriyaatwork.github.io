@@ -798,3 +798,16 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .spectrum-band .text-link{margin-top:34px;color:var(--pink);border-bottom:0;padding:10px 15px;border:1px solid rgba(var(--pink-rgb),.55);border-radius:999px;background:rgba(var(--pink-rgb),.07)}
 .spectrum-band .text-link:hover{background:rgba(var(--pink-rgb),.18);color:var(--foreground)}
 @media(max-width:800px){.spectrum-band{padding:65px 0}.spectrum-band .section-heading{display:block}.spectrum-band .section-heading p{margin-top:24px}.spectrum-band .spectrum-glass-card{border-radius:26px;padding:28px 24px}}
+
+
+/* Spectrum interest index: concise, clickable capsules replacing the former right-side paragraph. */
+.spectrum-card-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:clamp(28px,6vw,90px);align-items:center}
+.spectrum-card-layout .section-heading{display:block}
+.spectrum-interest-list{display:flex;flex-direction:column;gap:10px}
+.spectrum-interest-capsule{display:grid;grid-template-columns:minmax(92px,.55fr) 1fr auto;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid rgba(var(--pink-rgb),.46);border-radius:999px;background:linear-gradient(110deg,rgba(var(--pink-rgb),.12),rgba(255,255,255,.025));color:var(--foreground);transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.spectrum-interest-capsule strong{color:var(--pink);font-size:10px;letter-spacing:.12em}
+.spectrum-interest-capsule span{color:var(--muted);font-size:11px;line-height:1.2}
+.spectrum-interest-capsule svg{color:var(--pink);transition:transform .2s var(--ease)}
+.spectrum-interest-capsule:hover{transform:translateX(5px);border-color:rgba(var(--pink-rgb),.82);background:linear-gradient(110deg,rgba(var(--pink-rgb),.22),rgba(255,255,255,.05));box-shadow:0 0 22px rgba(var(--pink-rgb),.1)}
+.spectrum-interest-capsule:hover svg{transform:translate(2px,-2px)}
+@media(max-width:800px){.spectrum-card-layout{grid-template-columns:1fr;gap:28px}.spectrum-interest-list{gap:8px}.spectrum-interest-capsule{grid-template-columns:1fr auto;min-height:50px}.spectrum-interest-capsule span{grid-column:1}.spectrum-interest-capsule svg{grid-column:2;grid-row:1 / span 2}}

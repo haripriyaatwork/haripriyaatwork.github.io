@@ -11,6 +11,14 @@ const identities = [
   { label: "STRATEGIST", orbit: "circle-label-strategist", href: "/work#strategy" },
 ];
 
+const interestCapsules = [
+  { title: "STRATEGY", detail: "brands · campaigns · positioning", href: "/work#strategy" },
+  { title: "WRITING", detail: "stories · copy · journalism", href: "/work#writing" },
+  { title: "CREATIVE", detail: "design · video · concepts", href: "/work#video-editing" },
+  { title: "DIGITAL", detail: "social · performance · communities", href: "/work#performance-marketing" },
+  { title: "PEOPLE", detail: "clients · teams · coordination", href: "/work#strategy" },
+];
+
 export default function Home() {
   const [identity, setIdentity] = useState(identities[0].label);
 
@@ -49,14 +57,23 @@ export default function Home() {
       <section className="spectrum-band">
         <div className="container">
           <div className="spectrum-glass-card">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow" data-section-number="01">The spectrum</span>
-              <h2>A plethora<br /><em className="pink-heading-accent">of interests.</em></h2>
+            <div className="spectrum-card-layout">
+              <div className="section-heading">
+                <div>
+                  <span className="eyebrow" data-section-number="01">The spectrum</span>
+                  <h2>A plethora<br /><em className="pink-heading-accent">of interests.</em></h2>
+                </div>
+              </div>
+              <div className="spectrum-interest-list" aria-label="Areas of interest">
+                {interestCapsules.map((interest) => (
+                  <Link href={interest.href} className="spectrum-interest-capsule" key={interest.title}>
+                    <strong>{interest.title}</strong>
+                    <span>{interest.detail}</span>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
             </div>
-            <p>In communication, there isn’t much I don’t want to do.</p>
-          </div>
-          <Link href="/work" className="text-link">Explore the work archive <ArrowUpRight size={15} /></Link>
           </div>
         </div>
       </section>
