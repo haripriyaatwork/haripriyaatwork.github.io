@@ -746,3 +746,27 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
   .site-header .main-nav.is-open{display:flex}
   .site-header .nav-link{justify-content:center;padding:11px 12px}
 }
+
+
+/* Rounded transparent system: remove editorial divider rules without changing portfolio content. */
+.section-heading,.page-intro,.archive-controls,.resume-contact,.site-footer,.result-platforms,.career-map,.experience-section,.education-section,.skills-section,.projects-section,.contact-link-list,.writing-index,.case-study-skeleton,.kaafila,.linkedin-archive,.verified-posts,.arclantic-archive,.academic-archive,.audio-archive,.strategy-archive,.design-carousel-archive,.shooting-archive,.instagram-analytics-archive,.client-linkedin-proof,.client-x-proof,.personal-story-section,.story-closing,.poetry-mode{border-top:0;border-bottom:0}
+.section-heading{padding-bottom:0}
+.archive-teasers,.story-grid,.case-grid,.resume-grid,.education-grid,.project-proof-grid,.trajectory-list,.campaign-showcase-grid,.campaign-results-grid,.strategy-card-grid{background:transparent;gap:16px;border:0}
+.archive-teaser,.platform-row,.experience-row,.contact-link,.arclantic-item,.thinking-card,.thinking-link-card,.article-booklet-entry,.article-booklet-header,.article-booklet-contents,.client-proof-stats>div,.campaign-showcase-metrics,.writing-index span:not(.eyebrow),.connect-form input,.connect-form textarea{border-top:0;border-bottom:0;border-left:0;border-right:0}
+.button,.nav-cta,.filter,.skill-tab,.skill-cloud span,.writing-index a,.academic-actions a,.palette-option,.site-header .main-nav .nav-link,.nav-link,.text-link,.palette-reopen{border-radius:999px}
+.button,.nav-cta,.filter,.skill-tab,.writing-index a,.academic-actions a,.palette-option{background:transparent}
+.story-block,.persona-card,.archive-card,.thinking-card,.metric-card,.case-grid>div,.resume-grid>section,.education-grid article,.project-proof-grid article,.verified-post,.linkedin-post-card,.design-carousel-card,.video-embed-card,.academic-proposal-card,.academic-presentation-card,.audio-story-card,.strategy-entry,.strategy-card,.campaign-showcase-card,.campaign-results-card,.instagram-analytics-card,.who-card,.fame-quote,.industry-tile,.industry-brand-area,.media-carousel-shell,.article-booklet-cover,.article-booklet-dialog,.palette-picker-card{border:1px solid rgba(var(--pink-rgb),.42);border-radius:28px;background:transparent}
+.story-block,.persona-card,.archive-card,.thinking-card,.metric-card,.case-grid>div,.resume-grid>section,.education-grid article,.project-proof-grid article,.verified-post,.linkedin-post-card,.design-carousel-card,.video-embed-card,.academic-proposal-card,.academic-presentation-card,.audio-story-card,.strategy-entry,.strategy-card,.campaign-showcase-card,.campaign-results-card,.instagram-analytics-card,.who-card,.fame-quote,.industry-tile,.media-carousel-shell,.article-booklet-cover,.article-booklet-dialog{overflow:hidden}
+.archive-teaser,.archive-card,.persona-card,.thinking-card,.metric-card,.story-block,.experience-row,.platform-row,.contact-link,.arclantic-item,.thinking-link-card,.trajectory-stop{border-radius:24px}
+.trajectory-list{border-radius:28px;overflow:hidden}
+.trajectory-stop{border:0!important;background:transparent}
+.skill-group{border:1px solid rgba(19,11,14,.32);border-radius:24px;background:rgba(255,255,255,.08)}
+.skill-group li{border:1px solid rgba(19,11,14,.3);border-radius:999px}
+.empty-state,.platform-note,.client-proof-note,.stop-detail{border:1px solid rgba(var(--pink-rgb),.42);border-left-width:1px;border-radius:22px;background:transparent}
+.connect-form{border-top:0;padding-top:0}
+.connect-form input,.connect-form textarea{border:1px solid rgba(var(--pink-rgb),.42);border-radius:999px;padding:12px 16px;background:transparent}
+.connect-form textarea{border-radius:22px;min-height:130px}
+.site-footer{border-top:0}
+.site-footer .footer-nav a{border-radius:999px;padding:8px 12px;border:1px solid rgba(var(--pink-rgb),.35)}
+.archive-teaser:last-child{border-right:0}
+@media(max-width:800px){.archive-teasers,.story-grid,.case-grid,.resume-grid,.education-grid,.project-proof-grid,.campaign-showcase-grid,.campaign-results-grid{gap:14px}.connect-form input,.connect-form textarea{border-radius:20px}.site-footer .footer-nav{gap:8px}}
