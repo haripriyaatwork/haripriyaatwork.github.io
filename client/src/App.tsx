@@ -1,6 +1,6 @@
 /* App shell: editorial navigation with a deliberate loading → colour → site introduction. */
 import { Route, Switch, Link, useLocation } from "wouter";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import Home from "./pages/Home";
 import WhoIAm from "./pages/WhoIAm";
@@ -180,7 +180,7 @@ function PaletteTransition({ style, onComplete }: { style: CSSProperties; onComp
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [introStage, setIntroStage] = useState<IntroStage>("loading");
   const [paletteId, setPaletteId] = useState("pink");
   const [revealStyle, setRevealStyle] = useState<CSSProperties>({});
@@ -327,22 +327,24 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <HeartCursor pickerOpen={introStage === "palette"} />
     <div className={siteContentClass} aria-hidden={introActive} inert={introActive || undefined}>
       <header className={`site-header${capsuleHidden ? " is-capsule-hidden" : ""}`}>
-        <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}><span>HARIPRIYA<br /><b>MISHRA</b></span></Link>
-        <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
-        <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          {navItems.map((item) => {
-            const isActive = location === item.href;
-            return <Link key={item.href} href={item.href} onClick={handleNavigationClick} className={`nav-link${isActive ? " active" : ""}${item.cta ? " nav-link--cta" : ""}`} aria-current={isActive ? "page" : undefined}>
-              {item.label}{item.cta && <ArrowUpRight size={14} />}
-            </Link>;
-          })}
-        </nav>
+        <Link href="/" className="brand-lockup"><span>HARIPRIYA<br /><b>MISHRA</b></span></Link>
       </header>
       <main tabIndex={-1}>{children}</main>
       <footer className="site-footer" ref={footerRef}>
         <div className="footer-meta"><button className="palette-reopen" type="button" onClick={() => setIntroStage("palette")}>Change colour</button><small>© 2026 Haripriya Mishra. All rights reserved.</small></div>
+        <div className={`footer-navigation${open ? " is-open" : ""}`}>
+          <div className="footer-navigation__label">Explore Haripriya’s work</div>
+          <nav id="footer-navigation-panel" className="footer-navigation__panel" aria-label="Page navigation" aria-hidden={!open}>
+            {navItems.map((item) => {
+              const isActive = location === item.href;
+              return <Link key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={handleNavigationClick} className={`footer-nav-link${isActive ? " active" : ""}${item.cta ? " footer-nav-link--cta" : ""}`} aria-current={isActive ? "page" : undefined}>
+                {item.label}{item.cta && <ArrowUpRight size={14} />}
+              </Link>;
+            })}
+          </nav>
+        </div>
         <div className={`footer-heart-rise footer-layered-heart-stage${footerHeartsActive ? " is-active" : ""}`} role="group" aria-label="Interactive layered heart animation">
-          <button type="button" className="footer-layered-heart" aria-label="Touch layered heart" tabIndex={footerHeartsActive ? 0 : -1} onClick={pulseStaticFooterHeart}>
+          <button type="button" className="footer-layered-heart" aria-label={open ? "Close page navigation" : "Open page navigation"} aria-expanded={open} aria-controls="footer-navigation-panel" tabIndex={footerHeartsActive ? 0 : -1} onClick={(event) => { pulseStaticFooterHeart(event); setOpen((current) => !current); }}>
             <svg className="footer-layered-heart__art" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
               {footerHeartScales.map((scale) => <g key={scale} className="footer-layered-heart__vector-layer" transform={`translate(50 30) scale(${scale}) translate(-50 -30)`}><path d={footerHeartPath} /></g>)}
             </svg>
