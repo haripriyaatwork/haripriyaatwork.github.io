@@ -921,3 +921,16 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .home-hero{padding-top:38px}
 .page{padding-top:42px}
 @media(max-width:800px){.home-hero{padding-top:34px}.home-archive,.page{padding-top:38px}}
+
+
+/* Floating home identity and Japanese-panel-inspired left-to-right navigation reveal. */
+.floating-navigation__home{display:inline-flex;align-items:center;justify-content:center;min-width:148px;padding:8px 16px;border:1px solid rgba(var(--pink-rgb),.58);border-radius:999px;background:rgba(9,9,11,.78);color:var(--pink);font-size:10px;letter-spacing:.13em;line-height:1.05;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.26);backdrop-filter:blur(14px);pointer-events:auto;transition:background .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
+.floating-navigation__home b{color:var(--pink)}
+.floating-navigation__home:hover,.floating-navigation__home:focus-visible{background:var(--pink);color:#160b10;transform:translateY(-1px);outline:none}.floating-navigation__home:hover b,.floating-navigation__home:focus-visible b{color:#160b10}
+.floating-navigation .footer-navigation__panel{transform-origin:left center}
+.floating-navigation:not(.is-open) .footer-navigation__panel{transform:scaleX(0);opacity:0}
+.floating-navigation.is-open .footer-navigation__panel{animation:floating-nav-unfold .42s cubic-bezier(.2,.8,.25,1) both}
+@keyframes floating-nav-unfold{0%{transform:scaleX(0);opacity:.35}100%{transform:scaleX(1);opacity:1}}
+.home-hero{padding-top:0!important}.page{padding-top:18px!important}
+@media(max-width:800px){.floating-navigation__home{min-width:132px;padding:7px 14px;font-size:9px}.home-hero{padding-top:0!important}.home-archive,.page{padding-top:14px!important}}
+@media(prefers-reduced-motion:reduce){.floating-navigation.is-open .footer-navigation__panel{animation:none}}

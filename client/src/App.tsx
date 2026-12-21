@@ -17,6 +17,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 
 export const navItems = [
+  { href: "/", label: "Home", group: "explore" },
   { href: "/who-i-am", label: "Who I am", group: "explore" },
   { href: "/work", label: "Work", group: "explore" },
   { href: "/thinking", label: "Thinking", group: "explore" },
@@ -328,6 +329,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <div className={siteContentClass} aria-hidden={introActive} inert={introActive || undefined}>
       <main tabIndex={-1}>{children}</main>
       <div className={`floating-navigation${open ? " is-open" : ""}`}>
+        <Link href="/" className="floating-navigation__home" aria-label="Go to Home">HARIPRIYA<br /><b>MISHRA</b></Link>
         <nav id="floating-navigation-panel" className="footer-navigation__panel" aria-label="Page navigation" aria-hidden={!open}>
           {navItems.map((item) => {
             const isActive = location === item.href;
