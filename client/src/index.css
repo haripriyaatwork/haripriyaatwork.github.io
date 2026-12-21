@@ -934,3 +934,10 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .home-hero{padding-top:0!important}.page{padding-top:18px!important}
 @media(max-width:800px){.floating-navigation__home{min-width:132px;padding:7px 14px;font-size:9px}.home-hero{padding-top:0!important}.home-archive,.page{padding-top:14px!important}}
 @media(prefers-reduced-motion:reduce){.floating-navigation.is-open .footer-navigation__panel{animation:none}}
+
+
+/* The heart is the only trigger: it slides left while the panel unfolds left-to-right. */
+.floating-navigation__home{display:none!important}
+.floating-navigation__heart{transform:translateX(0);transition:transform .42s cubic-bezier(.2,.8,.25,1),filter .18s var(--ease)}
+.floating-navigation.is-open .floating-navigation__heart{transform:translateX(clamp(-260px,-32vw,-110px))}
+@media(max-width:800px){.floating-navigation.is-open .floating-navigation__heart{transform:translateX(clamp(-130px,-25vw,-72px))}}
