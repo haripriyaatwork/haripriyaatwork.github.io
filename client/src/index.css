@@ -915,3 +915,9 @@ button, input, textarea, .eyebrow, .nav-link, .project-number, .footer-meta smal
 .floating-navigation__heart:hover,.floating-navigation__heart:focus-visible{transform:scale(1.14);filter:drop-shadow(0 0 13px rgba(var(--pink-rgb),.9));outline:none}
 .floating-navigation__heart:focus-visible{outline:2px solid var(--foreground);outline-offset:5px;border-radius:50%}
 @media(max-width:800px){.floating-navigation{bottom:12px;width:calc(100vw - 18px)}.floating-navigation .footer-navigation__panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 10px;border-radius:24px}.floating-navigation .footer-nav-link{min-height:44px;padding:9px 7px;font-size:10px;white-space:normal;text-align:center}.floating-navigation__heart{width:58px;height:54px;font-size:48px}}
+
+
+/* The top capsule was removed; reclaim its former vertical breathing room. */
+.home-hero{padding-top:38px}
+.page{padding-top:42px}
+@media(max-width:800px){.home-hero{padding-top:34px}.home-archive,.page{padding-top:38px}}
